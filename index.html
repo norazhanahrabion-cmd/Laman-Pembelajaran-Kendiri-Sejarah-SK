@@ -1572,10 +1572,10 @@ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,
 /* ===== Simpanan (selamat jika storan disekat) ===== */
 let mem={};
 const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):mem[k]}catch(e){return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let prof=store.get('sju_prof')||null;
+let prof={name:'',school:'',year:4};try{localStorage.removeItem('sju_prof')}catch(e){}
 let remember=store.get('sju_rem')!==false;
-const saveProf=()=>{if(remember)store.set('sju_prof',prof)};
-const logout=()=>{store.set('sju_prof',null);prof=null;gate()};
+const saveProf=()=>{try{localStorage.setItem('sju_year',String(prof.year||4))}catch(e){}};
+
 let prog=store.get('sju_prog')||{};   /* {unit:{act:{best,total}}} */
 let pts=store.get('sju_pts')||0;
 const RANKS=[[0,'Anak Helang','🐣'],[200,'Helang Muda','🦅'],[600,'Helang Perkasa','🦅'],[1200,'Pahlawan Sejarah','🏆']];
@@ -1634,15 +1634,15 @@ const SKY='<svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria
  '</g><g fill="#ffd75e"><rect x="262" y="118" width="6" height="14" rx="3"/><rect x="284" y="118" width="6" height="14" rx="3"/><rect x="306" y="118" width="6" height="14" rx="3"/><rect x="328" y="118" width="6" height="14" rx="3"/><rect x="358" y="124" width="6" height="12"/><rect x="376" y="124" width="6" height="12"/><rect x="394" y="124" width="6" height="12"/><rect x="412" y="124" width="6" height="12"/><rect x="430" y="124" width="6" height="12"/><rect x="702" y="146" width="16" height="10"/><rect x="108" y="60" width="4" height="6" fill="#fff"/></g><rect y="150" width="1000" height="10" fill="#fff" fill-opacity=".2"/></svg>';
 const heroHtml=(nav,full)=>{
   const rk=prof?rank():null;
-  const who=prof?'<div class="who"><span class="chip">'+esc(prof.name)+' · '+esc(prof.school)+'</span><span class="chip">'+rk[2]+' '+rk[1]+' · '+pts+' mata</span><button class="lnk" id="out" type="button">Tukar murid</button></div>':'';
+  const who='<div class="who"><span class="chip">'+rk[2]+' '+rk[1]+' · '+pts+' mata</span></div>';
   const th='';
-  if(!nav&&!full)return '<header class="hero compact">'+th+'<div class="hin"><div class="row2"><div style="display:flex;align-items:center;gap:10px"><div class="logo">🦅</div><div><h1>Laman Pembelajaran Kendiri Sejarah</h1><small>'+(prof?esc(prof.school):'Tahun 4 hingga 6')+'</small></div></div>'+(prof?'<span class="chip">'+rk[2]+' '+pts+' mata</span>':'')+'</div></div></header>';
+  if(!nav&&!full)return '<header class="hero compact">'+th+'<div class="hin"><div class="row2"><div style="display:flex;align-items:center;gap:10px"><div class="logo">🦅</div><div><h1>Laman Pembelajaran Kendiri Sejarah</h1><small>Tahun 4 hingga 6</small></div></div>'+(prof?'<span class="chip">'+rk[2]+' '+pts+' mata</span>':'')+'</div></div></header>';
   const nU=Object.keys(UN).length;
   return '<header class="hero">'+th+'<div class="hin"><p class="eyebrow">Selamat datang, murid dan ibu bapa</p><h1>Laman Pembelajaran Kendiri Sejarah</h1><p class="sub">Latihan, kuiz dan permainan Sejarah Tahun 4 hingga 6 untuk murid sekolah kebangsaan, bersama guru sejarah pilihan kamu.</p>'+
    '<div class="stats"><div class="st"><i>🎓</i><div><b>3</b><small>Tahun</small></div></div><div class="st"><i>📚</i><div><b>'+T.length+'</b><small>Tajuk</small></div></div><div class="st"><i>🧩</i><div><b>'+nU+'</b><small>Unit</small></div></div><div class="st"><i>🎮</i><div><b>4</b><small>Permainan</small></div></div></div>'+who+'<div class="sky">'+SKY+'</div>'+
    (nav&&prof?'<nav class="nav">'+NAVS.map(n=>'<button type="button" data-v="'+n[0]+'" aria-current="'+(n[0]===view)+'"><i>'+n[1]+'</i>'+n[2]+'</button>').join('')+'</nav>':'')+'</div></header>'};
 const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+h+'</main>';
-  const ob=app.querySelector('#out');if(ob)ob.onclick=logout;
+  
   app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==='rakan'?rakanHome():home(prof.year||4,v)});window.scrollTo(0,0)};
 const gameHome=()=>home(prof.year||4,'game');
 const $q=s=>app.querySelector(s);
@@ -1680,12 +1680,12 @@ function home(y,mode){
    game:['Pilih watak kegemaran: pahlawan atau puteri.','Ada 4 permainan berlainan.','Mata permainan ditambah ke pangkat kamu.']}[mode];
   const left='<h2 style="margin:0 0 10px;font-size:20px;color:var(--ac3)">'+head+'</h2><div class="tabs" role="tablist">'+[4,5,6].map(v=>'<button class="tab" role="tab" data-y="'+v+'" aria-selected="'+(v===y)+'" type="button">Tahun '+v+'</button>').join('')+'</div>'+
    T.filter(t=>t.y===y).map(t=>'<h3 style="margin:16px 0 8px;font-size:15px;color:var(--ac3)">Tajuk '+t.n+': '+esc(t.t)+'</h3><div class="grid">'+t.u.map(u=>'<button class="unit" data-u="'+u.id+'" type="button" style="--tc:'+TC[(t.n-1)%TC.length]+'"><i class="ui">'+TI[(t.n-1)%TI.length]+'</i><b>Unit '+u.id+'</b><span>'+esc(u.t)+'</span><div class="stars">'+starStr(unitStars(u.id))+'</div></button>').join('')+'</div>').join('');
-  const pdfBtns=mode==='nota'?'<div class="card"><h2>📄 PDF rujukan</h2><button class="btn full" id="pdfY" type="button">Muat turun semua nota Tahun '+y+'</button></div>':'';
+  const pdfBtns='<div class="card"><h2>📄 PDF rujukan</h2><button class="btn full" id="pdfY" type="button" style="margin-bottom:8px">Muat turun semua nota Tahun '+y+'</button><button class="btn alt full" id="pdfS" type="button">Muat turun soalan Tahun '+y+'</button></div>';
   const right='<div class="card hello"><div class="rk"><div class="big2">'+r[2]+'</div><div><h2 style="margin:0">'+r[1]+'</h2><span class="muted">'+pts+' mata'+(nx?' · seterusnya '+nx[1]+' pada '+nx[0]:'')+'</span></div></div><div class="bar" style="background:rgba(255,255,255,.3);margin-bottom:0"><div style="width:'+pct+'%;background:#ffd75e"></div></div></div>'+
    '<div class="card"><h2>Cara belajar</h2><ul class="tip">'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+pdfBtns+'<div class="card"><h2>📄 Laporan kemajuan</h2><p class="muted" style="margin:0 0 8px">Muat turun markah dan bintang kamu sebagai PDF untuk ditunjuk kepada ibu bapa.</p><button class="btn alt full" id="pdfR" type="button">Muat turun laporan PDF</button></div>';
   set('<div class="cols2"><section>'+left+'</section><aside>'+right+'</aside></div>',true);
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>home(+b.dataset.y));
-  $q('#pdfR').onclick=pdfLaporan;const py=$q('#pdfY');if(py)py.onclick=()=>pdfNotaYear(y);
+  $q('#pdfR').onclick=pdfLaporan;$q('#pdfY').onclick=()=>pdfNotaYear(y);$q('#pdfS').onclick=()=>pdfSoalan(y);
   app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>mode==='game'?pickChar(b.dataset.u):mode==='nota'?notaPage(b.dataset.u):mode==='kuiz'?kuizMenu(b.dataset.u):menu(b.dataset.u));}
 
 function menu(u){
@@ -1767,8 +1767,8 @@ function memory(u){
 const today=()=>new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
 function makePdf(title,body){
   let p=document.getElementById('pdf');if(!p){p=document.createElement('div');p.id='pdf';document.body.appendChild(p)}
-  p.innerHTML='<div class="pd"><h1>'+esc(title)+'</h1><p class="pm"><b>Nama:</b> '+esc(prof.name)+' &nbsp; <b>Sekolah:</b> '+esc(prof.school)+' &nbsp; <b>Tarikh:</b> '+today()+'</p>'+body+'<p class="pm" style="margin-top:18px">Laman Pembelajaran Kendiri Sejarah · Rujukan DSKP Sejarah KSSR Semakan 2017</p></div>';
-  document.body.classList.add('printing');document.title=title+' - '+prof.name;
+  p.innerHTML='<div class="pd"><h1>'+esc(title)+'</h1><p class="pm"><b>Nama:</b> ______________________ &nbsp; <b>Sekolah:</b> ______________________ &nbsp; <b>Tarikh:</b> '+today()+'</p>'+body+'<p class="pm" style="margin-top:18px">Laman Pembelajaran Kendiri Sejarah · Rujukan DSKP Sejarah KSSR Semakan 2017</p></div>';
+  document.body.classList.add('printing');document.title=title;
   const done=()=>{document.body.classList.remove('printing');document.title='Laman Pembelajaran Kendiri Sejarah';window.removeEventListener('afterprint',done)};
   window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)}
 const notaBody=u=>{const x=T.flatMap(t=>t.u).find(z=>z.id===u);return '<h2>Unit '+u+': '+esc(x.t)+'</h2>'+x.sp.map(p=>'<div class="np"><b>'+p[0]+' '+esc(p[1])+'</b><p>'+esc(NOTA[p[0]]||'')+'</p></div>').join('')};
@@ -1777,7 +1777,17 @@ const pdfNotaYear=y=>makePdf('Nota Sejarah Tahun '+y,T.filter(t=>t.y===y).map(t=
 function pdfLaporan(){
   const rows=[];T.forEach(t=>t.u.forEach(u=>{const a=prog[u.id];if(!a)return;const ks=Object.keys(a);if(!ks.length)return;rows.push('<tr><td>Tahun '+t.y+'</td><td>'+u.id+' '+esc(u.t)+'</td><td>'+starStr(unitStars(u.id))+'</td><td>'+ks.map(k=>k+': '+a[k].best+'/'+a[k].total).join(', ')+'</td></tr>')}));
   makePdf('Laporan Kemajuan Sejarah','<p><b>Pangkat:</b> '+rank()[1]+' &nbsp; <b>Jumlah mata:</b> '+pts+'</p>'+(rows.length?'<table class="rt"><tr><th>Tahun</th><th>Unit</th><th>Bintang</th><th>Skor terbaik</th></tr>'+rows.join('')+'</table>':'<p>Belum ada aktiviti direkodkan.</p>')+'<p class="pm">Laporan ini dijana daripada rekod dalam peranti murid. Ia boleh dikongsi dengan ibu bapa atau guru sebagai rujukan.</p>')}
-regComics();if(prof&&prof.name)home(prof.year||4);else gate();
+
+const OPT='ABCD';
+function pdfSoalan(y){
+  const key=[];let n=0;
+  const body=T.filter(t=>t.y===y).map(t=>'<h3 class="th">Tajuk '+t.n+': '+esc(t.t)+'</h3>'+t.u.map(u=>{const qs=F[u.id];if(!qs||!qs.length)return '';
+    return '<h2>Unit '+u.id+': '+esc(u.t)+'</h2>'+qs.map((q,i)=>{n++;const ops=[q.a,...q.d].map((x,j)=>({x,r:(j*7+n*3+i)%11})).sort((p,r)=>p.r-r.r);
+      const ix=ops.findIndex(o=>o.x===q.a);key.push(n+'. '+OPT[ix]+' ('+u.id+')');
+      return '<div class="np"><b>'+n+'.</b> '+esc(q.s)+'<p>'+ops.map((o,j)=>OPT[j]+'. '+esc(o.x)).join(' &nbsp; ')+'</p></div>'}).join('')}).join('')).join('');
+  makePdf('Lembaran Soalan Sejarah Tahun '+y,body+'<h3 class="th">Jawapan</h3><p>'+key.join(' &nbsp;|&nbsp; ')+'</p>')}
+let y0=4;try{y0=+localStorage.getItem('sju_year')||4}catch(e){}
+regComics();home(y0);
 
 /* ===== Permainan platform: Pengembaraan Hang Tuah (asli) ===== */
 function game(u){
