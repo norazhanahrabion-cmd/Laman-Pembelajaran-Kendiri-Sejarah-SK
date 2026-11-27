@@ -158,6 +158,23 @@ body[data-th=emas] .muted,body[data-th=emas] label{color:#3b4a78}
 #pdf h1{font-size:20pt;margin:0 0 6px;border-bottom:3px solid #333;padding-bottom:6px}#pdf h2{font-size:15pt;margin:18px 0 6px}#pdf h3.th{font-size:16pt;margin:22px 0 4px;background:#eee;padding:4px 8px}
 #pdf .pm{font-size:10.5pt;color:#444}#pdf .np{break-inside:avoid;margin:0 0 10px}#pdf .np p{margin:2px 0 0}
 #pdf table.rt{width:100%;border-collapse:collapse;margin:10px 0}#pdf .rt th,#pdf .rt td{border:1px solid #888;padding:5px 7px;text-align:left;font-size:10.5pt}#pdf .rt th{background:#eee}}
+
+/* Komik */
+.ics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}.ic{display:flex;align-items:center;gap:8px;background:#fff1c7;border:2.5px solid #0b1f4d;border-radius:12px;padding:5px 8px;box-shadow:2px 2px 0 #0b1f4d}.ie{font-size:24px;line-height:1;flex:none}.il{font-size:12.5px;font-weight:700;line-height:1.25;color:#0b1f4d}
+.cap{max-width:92%}
+
+.cmx{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:12px}@media(min-width:760px){.cmx{grid-template-columns:1fr 1fr}}
+.pn{background:#fff;border:4px solid #0b1f4d;border-radius:6px;box-shadow:6px 6px 0 #0b1f4d;padding:8px;display:flex;flex-direction:column;gap:8px}
+.pnh{display:flex;align-items:center;gap:8px}.pnn{flex:none;width:30px;height:30px;border-radius:50%;background:#ff4f9a;color:#fff;border:3px solid #0b1f4d;display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.pnt{font-size:12px;font-weight:700;color:#3b4a78;line-height:1.25}
+.pns{position:relative;border:3px solid #0b1f4d;overflow:hidden;line-height:0}.pns svg{width:100%;height:auto;display:block}
+.cap{position:absolute;left:0;top:0;background:#ffc61a;color:#0b1f4d;border-right:3px solid #0b1f4d;border-bottom:3px solid #0b1f4d;font:800 12px/1.2 var(--display);padding:5px 9px;max-width:75%}
+.chs{display:flex;flex-wrap:wrap;gap:6px}.ch{background:#fff1c7;border:2px solid #0b1f4d;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#0b1f4d}
+.dl{display:flex;gap:8px;align-items:flex-start}.dl.r{flex-direction:row-reverse}.dl>svg{flex:none}
+.bub{position:relative;flex:1;background:#fff;border:3px solid #0b1f4d;border-radius:16px;padding:7px 10px;font-size:14px;line-height:1.4;color:#0b1f4d}
+.bub b{display:block;font-size:11px;color:#1e4fc2;font-family:var(--display)}
+.bub::before{content:"";position:absolute;top:14px;left:-10px;border:7px solid transparent;border-right:10px solid #0b1f4d;border-left:0}
+.dl.r .bub::before{left:auto;right:-10px;border-right:0;border-left:10px solid #0b1f4d}
 </style></head><body data-y="4"><div id="app"></div>
 <script>
 (function(){
@@ -1150,9 +1167,380 @@ function pickChar(u){
 
 function notaPage(u){
   const sps=T.flatMap(t=>t.u).find(x=>x.id===u).sp;
-  set('<button class="btn alt" id="bk" type="button" style="min-height:36px;padding:6px 14px;margin-bottom:10px">← Kembali</button><div class="card"><h2>📖 Nota Unit '+u+'</h2><p class="muted">'+esc(UN[u].t)+' · Tahun '+UN[u].y+' · '+sps.length+' standard pembelajaran (DSKP KSSR Semakan 2017)</p></div>'+sps.map(p=>'<div class="card" style="padding:12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ac)"><b style="color:var(--ac)">'+p[0]+'</b> <b>'+esc(p[1])+'</b><p style="margin:6px 0 0">'+esc(NOTA[p[0]]||'')+'</p></div>').join('')+'<button class="btn alt full" id="pd" type="button" style="margin-bottom:10px">📄 Muat turun nota unit ini (PDF)</button><button class="btn full" id="lt" type="button">✏️ Mula berlatih unit ini</button>',true);
+  set('<button class="btn alt" id="bk" type="button" style="min-height:36px;padding:6px 14px;margin-bottom:10px">← Kembali</button><div class="card"><h2>📖 Nota Unit '+u+'</h2><p class="muted">'+esc(UN[u].t)+' · Tahun '+UN[u].y+' · '+sps.length+' standard pembelajaran (DSKP KSSR Semakan 2017)</p></div>'+sps.map(p=>'<div class="card" style="padding:12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ac)"><b style="color:var(--ac)">'+p[0]+'</b> <b>'+esc(p[1])+'</b><p style="margin:6px 0 0">'+esc(NOTA[p[0]]||'')+'</p></div>').join('')+(COMIC[u]?'<button class="btn sun full" id="km" type="button" style="margin-bottom:10px">📖 Baca versi komik</button>':'')+'<button class="btn alt full" id="pd" type="button" style="margin-bottom:10px">📄 Muat turun nota unit ini (PDF)</button><button class="btn full" id="lt" type="button">✏️ Mula berlatih unit ini</button>',true);
   $q('#pd').onclick=()=>pdfNotaUnit(u);
-  $q('#bk').onclick=()=>view==='nota'?home(UN[u].y,'nota'):menu(u);$q('#lt').onclick=()=>mcq(u,'lat',quizN(u,NQ))}
+  $q('#bk').onclick=()=>view==='nota'?home(UN[u].y,'nota'):menu(u);const kb=$q('#km');if(kb)kb.onclick=()=>komikPage(u);$q('#lt').onclick=()=>mcq(u,'lat',quizN(u,NQ))}
+
+/* ===== Nota versi komik (percubaan: Tajuk 4, Unit 4.1 Kerajaan Melayu Awal) ===== */
+const KS={
+ sky:(id,a,b)=>'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="360" height="210" fill="url(#'+id+')"/>',
+ sun:(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r+10)+'" fill="#ffd75e" opacity=".35"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc61a"/>',
+ sea:(y,c1,c2)=>'<rect y="'+y+'" width="360" height="'+(210-y)+'" fill="'+(c1||'#1e6fd0')+'"/><path d="M0 '+(y+14)+' q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V210 H0Z" fill="'+(c2||'#2b86e8')+'"/>',
+ ship:(x,y,s,sail)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-46 0 H46 L34 20 H-34Z" fill="#7a4a21" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><rect x="-2" y="-62" width="4" height="62" fill="#0b1f4d"/><path d="M4 -58 L40 -12 H4Z" fill="'+(sail||'#fff7e0')+'" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><path d="M-4 -50 L-32 -12 H-4Z" fill="'+(sail||'#fff7e0')+'" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><path d="M0 -62 l16 5 l-16 5Z" fill="#e0243f" stroke="#0b1f4d" stroke-width="2"/></g>',
+ pp:(x,y,s,cloth,hat,face)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-13 0 L-9 -30 H9 L13 0Z" fill="'+cloth+'" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><rect x="-9" y="-40" width="18" height="12" fill="#7048e8" opacity="0"/><circle cx="0" cy="-42" r="11" fill="#c98a52" stroke="#0b1f4d" stroke-width="3"/><path d="M-12 -46 Q0 -64 12 -46 L8 -44 H-8Z" fill="'+(hat||'#0b1f4d')+'" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-4" cy="-42" r="1.4" fill="#0b1f4d"/><circle cx="4" cy="-42" r="1.4" fill="#0b1f4d"/><path d="M-4 -37 Q0 -34 4 -37" fill="none" stroke="#0b1f4d" stroke-width="1.6" stroke-linecap="round"/></g>',
+ palm:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 Q4 -30 0 -60" stroke="#7a4a21" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#1f9d55" stroke="#0b1f4d" stroke-width="2"><path d="M0 -60 Q-26 -66 -34 -48 Q-14 -56 0 -60Z"/><path d="M0 -60 Q26 -66 34 -48 Q14 -56 0 -60Z"/><path d="M0 -60 Q-12 -82 -30 -78 Q-12 -72 0 -60Z"/><path d="M0 -60 Q12 -82 30 -78 Q12 -72 0 -60Z"/></g></g>',
+ candi:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-38" y="-14" width="76" height="14" fill="#b8a07a"/><rect x="-30" y="-28" width="60" height="14" fill="#c9b48c"/><rect x="-22" y="-42" width="44" height="14" fill="#b8a07a"/><path d="M-14 -42 L0 -66 L14 -42Z" fill="#c9b48c"/><rect x="-5" y="-26" width="10" height="12" fill="#5b4630"/></g>',
+ hut:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-22" y="-24" width="44" height="24" fill="#d9a35f"/><path d="M-30 -24 L0 -50 L30 -24Z" fill="#8a5a2b"/><rect x="-6" y="-16" width="12" height="16" fill="#5b4630"/></g>',
+ gold:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"><path d="M-14 0 L-10 -10 H10 L14 0Z" fill="#ffc61a"/><path d="M-8 -10 L-5 -19 H5 L8 -10Z" fill="#ffd75e"/></g>',
+ sack:(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"><path d="M-12 0 Q-16 -14 -8 -22 L-4 -26 H4 L8 -22 Q16 -14 12 0Z" fill="'+(c||'#d9a35f')+'"/><circle cx="0" cy="-12" r="4" fill="#e0243f" stroke-width="2"/></g>',
+ log:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5"><rect x="-18" y="-9" width="36" height="9" rx="4" fill="#8a5a2b"/><rect x="-14" y="-18" width="36" height="9" rx="4" fill="#a06a35"/><circle cx="-18" cy="-4.5" r="3" fill="#d9a35f"/></g>',
+ scroll:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5"><rect x="-12" y="-8" width="24" height="16" rx="3" fill="#fff7e0"/><path d="M-6 -2 H6 M-6 3 H4" stroke-width="1.8"/></g>',
+ gift:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"><rect x="-11" y="-12" width="22" height="12" fill="#ff4f9a"/><rect x="-2" y="-12" width="4" height="12" fill="#ffd75e"/><path d="M0 -12 q-8 -10 -10 -3 q4 4 10 3 q6 1 10 -3 q-2 -7 -10 3Z" fill="#ffd75e"/></g>',
+ cloud:(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" fill="#fff" opacity=".9"><ellipse cx="0" cy="0" rx="22" ry="9"/><ellipse cx="14" cy="-6" rx="14" ry="9"/><ellipse cx="-12" cy="-5" rx="12" ry="8"/></g>',
+ label:(x,y,t,w)=>'<g><rect x="'+(x-w/2)+'" y="'+(y-11)+'" width="'+w+'" height="18" rx="9" fill="#fff" stroke="#0b1f4d" stroke-width="2.5"/><text x="'+x+'" y="'+(y+2)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b1f4d" font-family="Rubik,Arial,sans-serif">'+t+'</text></g>',
+ pin:(x,y,c)=>'<g transform="translate('+x+' '+y+')"><path d="M0 0 C-9 -12 -9 -24 0 -24 C9 -24 9 -12 0 0Z" fill="'+c+'" stroke="#0b1f4d" stroke-width="2.5"/><circle cx="0" cy="-16" r="3.2" fill="#fff"/></g>'
+};
+const KSC=[
+ {sp:'4.1.1',cap:'Sebelum Melaka wujud…',chips:['Langkasuka','Kedah Tua','Gangga Negara','Srivijaya'],
+  svg:()=>KS.sky('a1','#ffd9a0','#ffb347')+KS.sun(270,90,26)+KS.cloud(70,40,1)+KS.cloud(190,28,.8)+KS.sea(120)+KS.ship(150,126,1.35)+KS.palm(320,128,.9),
+  d:[['tuah','Sebelum Kesultanan Melayu Melaka wujud, sudah ada kerajaan-kerajaan Melayu yang awal.'],['lipo','Antaranya ialah Langkasuka, Kedah Tua, Gangga Negara dan Srivijaya.']]},
+ {sp:'4.1.2',cap:'Di manakah letaknya?',
+  svg:()=>'<rect width="360" height="210" fill="#bfe3ff"/><path d="M226 14 L262 18 L270 58 L254 100 L272 142 L256 196 L236 196 L238 134 L222 96 L228 56Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><path d="M8 62 L72 66 L132 108 L192 148 L222 190 L168 198 L108 166 L48 120 L12 92Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/>'+
+   KS.pin(244,38,'#e0243f')+KS.pin(228,62,'#1e4fc2')+KS.pin(230,100,'#ff4f9a')+KS.pin(176,152,'#ffa81a')+
+   KS.label(300,22,'Langkasuka',76)+KS.label(172,56,'Kedah Tua',70)+KS.label(166,98,'Gangga Negara',92)+KS.label(112,150,'Srivijaya',62)+
+   '<text x="110" y="198" font-size="10" font-weight="700" fill="#0b1f4d" font-family="Rubik,Arial,sans-serif" transform="rotate(-8 110 198)" opacity=".7">Selat Melaka</text><text x="352" y="204" text-anchor="end" font-size="8.5" fill="#0b1f4d" opacity=".7" font-family="Rubik,Arial,sans-serif">Peta ringkas, bukan skala sebenar</text>',
+  d:[['tuah','Gangga Negara terletak di Beruas, Perak. Kedah Tua terkenal dengan tapak purba di Lembah Bujang.'],['lipo','Srivijaya berpusat di Palembang, Sumatera. Langkasuka dikaitkan dengan kawasan di utara Semenanjung.']]},
+ {sp:'4.1.3',cap:'Utusan dihantar…',chips:['China','India'],
+  svg:()=>KS.sky('a3','#cdeaff','#fff4d6')+KS.cloud(250,36,1)+KS.candi(50,150,1)+KS.sea(150,'#2b86e8','#4ea0f2')+KS.ship(180,156,1.05)+KS.pp(104,152,1,'#e0243f','#ffc61a')+KS.scroll(120,118,.9)+KS.gift(88,118,.9)+KS.label(300,92,'China',52)+KS.label(300,126,'India',52),
+  d:[['lipo','Mereka menjalin hubungan diplomatik dengan negara lain seperti China dan India.'],['tuah','Utusan dihantar membawa surat dan hadiah untuk mengekalkan persahabatan dan memudahkan perdagangan.']]},
+ {sp:'4.1.4',cap:'Pelabuhan yang sibuk',chips:['Emas','Rempah','Hasil hutan'],
+  svg:()=>KS.sky('a4','#bfe3ff','#fff4d6')+KS.sun(300,40,18)+KS.sea(138,'#2b86e8','#4ea0f2')+KS.ship(70,146,.8)+KS.ship(300,150,.7,'#ffd9a0')+'<rect x="0" y="168" width="360" height="42" fill="#a06a35" stroke="#0b1f4d" stroke-width="3"/>'+KS.gold(60,168,1.4)+KS.gold(86,168,1.4)+KS.sack(150,168,1.3,'#d9a35f')+KS.sack(176,168,1.3,'#e0a030')+KS.log(250,168,1.2)+KS.pp(210,168,.95,'#1e4fc2','#0b1f4d')+KS.pp(116,168,.95,'#087f5b','#ffc61a')+KS.label(180,60,'Selat Melaka: laluan strategik',178),
+  d:[['tuah','Kegiatan ekonomi utama ialah perdagangan. Selat Melaka menjadi laluan penting kerana lokasinya yang strategik.'],['lipo','Antara barang dagangan ialah emas, rempah dan hasil hutan.']]},
+ {sp:'K4.1.5',cap:'Mengapa diplomasi penting?',chips:['Kekalkan persahabatan','Elak perselisihan','Peluang dagang'],
+  svg:()=>KS.sky('a5','#ffe3f1','#fff4d6')+KS.cloud(70,34,1)+KS.cloud(280,48,.8)+'<rect y="170" width="360" height="40" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3"/>'+KS.pp(120,172,1.5,'#e0243f','#ffc61a')+KS.pp(240,172,1.5,'#1e4fc2','#0b1f4d')+'<path d="M146 130 L180 120 L214 130" stroke="#0b1f4d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M146 130 L180 120 L214 130" stroke="#c98a52" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="180" y="96" text-anchor="middle" font-size="34">🤝</text>',
+  d:[['lipo','Hubungan diplomatik yang baik mengekalkan persahabatan antara negara dan mengelakkan perselisihan.'],['tuah','Ia juga membuka peluang perdagangan serta kerjasama.']]},
+ {sp:'K4.1.6',cap:'Laut membawa rezeki',chips:['Pelabuhan berkembang','Pendapatan bertambah'],
+  svg:()=>KS.sky('a6','#a8dcff','#e8f6ff')+KS.sun(60,44,18)+KS.sea(130,'#1e6fd0','#2b86e8')+KS.ship(110,138,1.2)+'<rect x="200" y="150" width="160" height="60" fill="#a06a35" stroke="#0b1f4d" stroke-width="3"/>'+KS.hut(238,150,.9)+KS.hut(290,150,1.1)+KS.hut(338,150,.8)+KS.gold(230,196,1.3)+KS.gold(262,196,1.3)+KS.gold(294,196,1.3)+'<text x="190" y="108" font-size="26">🪙</text><text x="214" y="86" font-size="20">🪙</text><text x="236" y="68" font-size="15">🪙</text>',
+  d:[['tuah','Perdagangan laut membawa kemakmuran kepada rakyat dan negara.'],['lipo','Barang dapat dijual ke tempat jauh, pelabuhan berkembang dan pendapatan bertambah.']]},
+ {sp:'K4.1.7',cap:'Hingga hari ini…',chips:['Perdagangan','Pelabuhan'],
+  svg:()=>KS.sky('a7','#cfe8ff','#fff4d6')+KS.sea(130,'#1e6fd0','#2b86e8')+KS.ship(70,138,.8)+
+   '<g stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><path d="M170 134 H350 L338 160 H182Z" fill="#334e8a"/><rect x="190" y="112" width="26" height="22" fill="#e0243f"/><rect x="216" y="112" width="26" height="22" fill="#ffc61a"/><rect x="242" y="112" width="26" height="22" fill="#1e4fc2"/><rect x="268" y="112" width="26" height="22" fill="#2ee6a6"/><rect x="204" y="90" width="26" height="22" fill="#ff4f9a"/><rect x="230" y="90" width="26" height="22" fill="#e0243f"/><rect x="256" y="90" width="26" height="22" fill="#ffc61a"/><rect x="302" y="96" width="30" height="38" fill="#fff"/></g>'+
+   '<g stroke="#0b1f4d" stroke-width="4" fill="none"><path d="M22 210 V120 H70 V210"/><path d="M22 120 L70 120 L84 100"/></g><text x="180" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#0b1f4d" font-family="Rubik,Arial,sans-serif">Dahulu  →  Kini</text>',
+  d:[['lipo','Sumbangan ekonomi Kerajaan Melayu Awal menjadi asas kepada kemakmuran negara pada masa kini, terutama dalam bidang perdagangan dan pelabuhan.'],['tuah','Jom uji diri dengan kuiz!']]}
+];
+const COMIC={'4.1':{title:'Pengembaraan ke Zaman Kerajaan Melayu Awal',panels:KSC}};
+function komikPage(u){
+  const c=COMIC[u];if(c.gen&&!c.panels)c.panels=genPanels(u);const gc=id=>CHARS.find(x=>x.id===id);
+  const sp=T.flatMap(t=>t.u).find(x=>x.id===u).sp;
+  const panels=c.panels.map((p,i)=>{
+    const t=(sp.find(z=>z[0]===p.sp)||[0,''])[1];
+    return '<article class="pn"><div class="pnh"><span class="pnn">'+(i+1)+'</span><span class="pnt">'+p.sp+' · '+esc(t)+'</span></div><div class="pns"><svg viewBox="0 0 360 210" role="img" aria-label="'+esc(p.cap)+'">'+p.svg()+'</svg><div class="cap">'+esc(p.cap)+'</div></div>'+(p.chips?'<div class="chs">'+p.chips.map(x=>'<span class="ch">'+esc(x)+'</span>').join('')+'</div>':'')+(p.icons?'<div class="ics">'+p.icons.map(x=>'<div class="ic"><span class="ie">'+x[0]+'</span><span class="il">'+esc(x[1])+'</span></div>').join('')+'</div>':'')+
+     p.d.map((l,j)=>{const ch=gc(l[0]);return '<div class="dl'+(j%2?' r':'')+'">'+av(ch,44)+'<div class="bub"><b>'+esc(ch.n)+'</b>'+esc(l[1])+'</div></div>'}).join('')+'</article>'}).join('');
+  set('<button class="btn alt" id="bk" type="button" style="min-height:36px;padding:6px 14px;margin-bottom:10px">← Kembali ke nota</button><div class="card"><h2>📖 Komik: '+esc(c.title)+'</h2><p class="muted">Unit '+u+' '+esc(UN[u].t)+' · Tahun '+UN[u].y+'. Isi dialog diambil daripada nota DSKP.</p></div><div class="cmx">'+panels+'</div><div class="row" style="margin-top:6px"><button class="btn alt" id="kn" type="button">Baca nota biasa</button><button class="btn" id="kq" type="button">Uji diri: Kuiz</button></div>',true);
+  $q('#bk').onclick=()=>notaPage(u);$q('#kn').onclick=()=>notaPage(u);$q('#kq').onclick=()=>mcq(u,'kuiz',quizN(u,NQ))}
+
+/* ===== Komik janaan: semua unit Tahun 4-6 (adegan tema + dialog daripada nota) ===== */
+let KID=0;const nid=()=>'g'+(++KID);
+const CL=['#e0243f','#1e4fc2','#087f5b','#ae3ec9','#d9480f','#c2255c','#0c8599'],HT=['#ffc61a','#0b1f4d','#ffffff','#e0243f'];
+const PP=(x,y,s,i)=>KS.pp(x,y,s,CL[i%CL.length],HT[i%HT.length]);
+const gr=(y,c)=>'<rect y="'+y+'" width="360" height="'+(210-y)+'" fill="'+c+'" stroke="#0b1f4d" stroke-width="3"/>';
+const sk=(a,b)=>KS.sky(nid(),a||'#bfe3ff',b||'#fff4d6');
+const tx=(x,y,t,s,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||14)+'" font-weight="800" fill="'+(c||'#0b1f4d')+'" font-family="Rubik,Arial,sans-serif">'+t+'</text>';
+const em=(x,y,e,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||26)+'">'+e+'</text>';
+const flagMY=(x,y,s)=>{let r='<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="1.5"><rect x="0" y="0" width="84" height="42" fill="#fff"/>';for(let i=0;i<14;i+=2)r+='<rect x="0" y="'+(i*3)+'" width="84" height="3" fill="#cc0001" stroke="none"/>';return r+'<rect x="0" y="0" width="42" height="21" fill="#010066" stroke="none"/><circle cx="17" cy="10.5" r="6.6" fill="#fc0"/><circle cx="19.2" cy="10.5" r="5.4" fill="#010066"/><path d="M29 4.5 l1.3 3.4 l3.7 .2 l-2.9 2.3 l1 3.6 l-3.1 -2 l-3.1 2 l1 -3.6 l-2.9 -2.3 l3.7 -.2Z" fill="#fc0" stroke="none"/><rect x="-3" y="-4" width="3" height="60" fill="#8a5a2b" stroke="#0b1f4d" stroke-width="1.5"/></g>'};
+const crowd=(y,n,s)=>{let r='';for(let i=0;i<n;i++)r+=PP(30+i*(300/(n-1||1)),y+(i%2)*6,s,i);return r};
+const temple=(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-26" y="-26" width="52" height="26" fill="'+(c||'#f2e6c9')+'"/><path d="M-34 -26 L0 -52 L34 -26Z" fill="#c2255c"/><rect x="-6" y="-16" width="12" height="16" fill="#5b4630"/></g>';
+const mosque=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-34" y="-30" width="68" height="30" fill="#fff7e0"/><path d="M-26 -30 Q0 -76 26 -30Z" fill="#1f9d55"/><rect x="-3" y="-84" width="6" height="14" fill="#ffc61a"/><rect x="38" y="-64" width="10" height="64" fill="#fff7e0"/><path d="M38 -64 L43 -80 L48 -64Z" fill="#1f9d55"/><path d="M-12 0 V-16 Q0 -26 12 -16 V0Z" fill="#5b4630"/></g>';
+const school=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-60" y="-40" width="120" height="40" fill="#ffd9a0"/><path d="M-66 -40 L0 -70 L66 -40Z" fill="#e0243f"/><rect x="-8" y="-24" width="16" height="24" fill="#5b4630"/><rect x="-46" y="-30" width="20" height="14" fill="#bfe3ff"/><rect x="26" y="-30" width="20" height="14" fill="#bfe3ff"/></g>';
+const house=(x,y,s,c)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-26" y="-28" width="52" height="28" fill="'+(c||'#d9a35f')+'"/><path d="M-34 -28 L0 -56 L34 -28Z" fill="#8a5a2b"/><rect x="-6" y="-18" width="12" height="18" fill="#5b4630"/><rect x="12" y="-22" width="10" height="10" fill="#bfe3ff"/></g>';
+const books=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5"><rect x="-22" y="-12" width="44" height="12" fill="#e0243f"/><rect x="-18" y="-24" width="40" height="12" fill="#1e4fc2"/><rect x="-24" y="-36" width="38" height="12" fill="#ffc61a"/></g>';
+const tower=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"><path d="M-22 0 L-18 -90 L-12 -90 L-8 0Z M8 0 L12 -90 L18 -90 L22 0Z" fill="#cfd8e8"/><path d="M-16 -50 H16 V-44 H-16Z" fill="#8fa3c8"/><path d="M-15 -90 L-15 -104 L-15 -90Z M-15 -90 L-15 -102 M15 -90 L15 -102" /></g>';
+const crane=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="4" fill="none" stroke-linejoin="round"><path d="M-14 0 V-70 H14 V0"/><path d="M-14 -70 L-60 -70 M14 -70 L40 -90 L-14 -90"/><path d="M-50 -70 V-40" stroke-width="2.5"/></g>';
+const bunga=(x,y,s)=>{let r='<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#0b1f4d" stroke-width="2.5">';for(let i=0;i<5;i++)r+='<ellipse cx="0" cy="-17" rx="11" ry="17" fill="#e0243f" transform="rotate('+(i*72)+')"/>';return r+'<circle r="5" fill="#ffc61a"/><path d="M0 0 Q18 -22 34 -16" stroke="#ffc61a" stroke-width="3" fill="none"/></g>'};
+const globe=(x,y,r)=>'<g stroke="#0b1f4d" stroke-width="3"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2b86e8"/><path d="M'+(x-r*.5)+' '+(y-r*.5)+' q'+(r*.4)+' -'+(r*.2)+' '+(r*.6)+' '+(r*.1)+' q-'+(r*.2)+' '+(r*.5)+' -'+(r*.1)+' '+(r*.8)+' q-'+(r*.6)+' -'+(r*.2)+' -'+(r*.5)+' -'+(r*.9)+'Z M'+(x+r*.1)+' '+(y+r*.2)+' q'+(r*.4)+' -'+(r*.1)+' '+(r*.5)+' '+(r*.3)+' q-'+(r*.2)+' '+(r*.4)+' -'+(r*.6)+' '+(r*.1)+'Z" fill="#7ccf74" stroke-width="2"/></g>';
+const SC={
+ belajar:(v)=>sk('#e8f1ff','#fff4d6')+gr(168,'#d9a35f')+books(60+v*20,168,1.4)+books(300-v*14,168,1.2)+'<rect x="120" y="70" width="120" height="70" fill="#fff7e0" stroke="#0b1f4d" stroke-width="3"/>'+tx(180,100,'SEJARAH',18)+'<path d="M135 118 H225 M135 128 H205" stroke="#0b1f4d" stroke-width="3"/>'+PP(90+v*130,168,1.3,v)+(v===1?KS.scroll(190,160,1.5):KS.pin(250,168,'#e0243f')),
+ keluarga:(v)=>sk('#ffe9c9','#fff4d6')+gr(170,'#7ccf74')+house(70,170,2)+PP(168,172,1.3,0)+PP(210,172,1.3,1)+PP(250,176,.9,2)+PP(280,176,.8,3)+(v?em(180,70,'💞',34):KS.sun(310,40,16)),
+ sekolah:(v)=>sk()+gr(172,'#7ccf74')+school(110,172,1.5)+flagMY(250,100,1)+PP(220+v*20,176,1,2)+PP(300,176,1,v+3)+KS.cloud(60,34,1),
+ kampung:(v)=>sk('#bfe3ff','#e8f6e0')+'<path d="M0 140 Q60 70 130 120 Q200 60 280 125 Q330 100 360 130 V210 H0Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3"/>'+'<path d="M0 190 Q120 160 360 195" fill="none" stroke="#2b86e8" stroke-width="16"/>'+house(90,156,1.1)+house(170,150,1.3,'#e8b676')+house(250,158,1,'#c9915a')+KS.palm(40,170,.9)+KS.palm(320,172,1)+KS.sun(300+v*0,34,16)+PP(200+v*40,196,.9,v),
+ ais:(v)=>sk('#d9f1ff','#f4fbff')+'<path d="M0 150 L50 70 L90 120 L140 50 L200 130 L250 80 L300 140 L360 100 V210 H0Z" fill="#fff" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><path d="M140 50 L124 78 L142 70 L152 86 L160 72Z M50 70 L38 92 L52 86Z" fill="#bfe3ff"/>'+'<rect y="170" width="360" height="40" fill="#2b86e8" stroke="#0b1f4d" stroke-width="3"/>'+em(60+v*40,40,'❄️',22)+em(290,60,'❄️',18)+em(210,36,'❄️',16)+(v===1?'<path d="M10 180 H350" stroke="#fff" stroke-width="3" stroke-dasharray="6 8"/>'+tx(180,198,'Paras laut berubah',12,'#fff'):KS.ship(260,176,.5)),
+ gua:(v)=>'<rect width="360" height="210" fill="#4a3a2a"/><path d="M0 210 V120 Q20 40 100 36 Q180 10 260 40 Q340 50 360 120 V210Z" fill="#2a2018" stroke="#0b1f4d" stroke-width="3"/><path d="M0 210 H360 V190 H0Z" fill="#6a5238"/>'+em(150+v*30,184,'🔥',34)+'<path d="M60 90 l8 14 l8 -14 M110 80 l10 0 M250 80 q12 -14 24 0 q-12 14 -24 0" stroke="#ffc61a" stroke-width="3" fill="none"/>'+PP(90,196,1.1,4)+PP(230,198,1.1,0)+'<g stroke="#0b1f4d" stroke-width="2.5"><path d="M280 200 l22 -30 l8 6 l-18 28Z" fill="#9aa4b2"/></g>',
+ laut:(v)=>KS.sky(nid(),'#ffd9a0','#ffb347')+KS.sun(280,86,24)+KS.sea(120)+KS.ship(110+v*50,126,1.3)+KS.palm(330,128,.8)+KS.cloud(70,38,1),
+ istana:(v)=>sk('#ffe3a8','#fff4d6')+gr(176,'#c2255c')+'<rect x="30" y="40" width="300" height="136" fill="#ffd75e" stroke="#0b1f4d" stroke-width="3"/><path d="M16 40 L180 4 L344 40Z" fill="#ffc61a" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/><rect x="150" y="96" width="60" height="80" fill="#c2255c" stroke="#0b1f4d" stroke-width="3"/><path d="M160 96 Q180 70 200 96" fill="#7048e8" stroke="#0b1f4d" stroke-width="3"/>'+PP(180,176,1.5,5,'#ffc61a')+PP(80+v*10,176,1.2,1)+PP(280-v*10,176,1.2,2)+tx(180,28,'ISTANA',12),
+ keris:(v)=>sk('#ffd9a0','#ffefd0')+KS.sea(150,'#2b86e8','#4ea0f2')+KS.ship(260,156,.9)+gr(176,'#a06a35')+PP(80,178,1.5,0,'#e0243f')+PP(130,178,1.5,1,'#e0243f')+'<g transform="translate(180 120) rotate(-25)" stroke="#0b1f4d" stroke-width="2.5"><path d="M0 0 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 l6 -10 q-8 -10 0 -20 q8 -10 0 -20Z" fill="#cfd8e8"/><rect x="-6" y="-14" width="12" height="14" rx="3" fill="#8a5a2b"/></g>',
+ masjid:(v)=>sk('#cfe8ff','#fff4d6')+gr(176,'#7ccf74')+mosque(180,176,1.6)+PP(70+v*20,180,1,0)+PP(300,180,1,1)+KS.sun(300,36,14)+em(60,46,'☪️',26),
+ bahasa:(v)=>sk('#ffeaf4','#fff4d6')+gr(176,'#d9a35f')+'<rect x="40" y="50" width="130" height="90" rx="10" fill="#fff" stroke="#0b1f4d" stroke-width="3"/>'+tx(105,110,'A B C',34,'#1e4fc2')+'<rect x="190" y="70" width="130" height="70" rx="10" fill="#fff7e0" stroke="#0b1f4d" stroke-width="3"/>'+tx(255,115,'Bahasa',22,'#e0243f')+books(300,176,1.2)+PP(110+v*30,180,1.2,2)+KS.scroll(236,168,1.4),
+ penjajah:(v)=>sk('#c9d6ef','#e8ecf5')+KS.sea(130,'#1b5fb8','#2874d0')+KS.ship(100,136,1.2,'#e8e8e8')+KS.ship(250+v*10,140,1.1,'#e8e8e8')+'<g stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="290" y="96" width="60" height="42" fill="#c9b48c"/><rect x="290" y="86" width="12" height="10" fill="#c9b48c"/><rect x="310" y="86" width="12" height="10" fill="#c9b48c"/><rect x="330" y="86" width="12" height="10" fill="#c9b48c"/></g>'+em(60,60,'🧭',24),
+ tentang:(v)=>sk('#ffd9c9','#fff0d6')+gr(176,'#8a7a5a')+'<g stroke="#0b1f4d" stroke-width="3"><rect x="230" y="90" width="110" height="86" fill="#c9b48c"/><rect x="240" y="78" width="16" height="12" fill="#c9b48c"/><rect x="270" y="78" width="16" height="12" fill="#c9b48c"/><rect x="300" y="78" width="16" height="12" fill="#c9b48c"/></g>'+PP(60,180,1.4,0,'#e0243f')+PP(110,180,1.4,1,'#e0243f')+PP(160,180,1.4,2,'#e0243f')+'<g transform="translate(200 150)"><rect x="-1.5" y="-70" width="3" height="76" fill="#8a5a2b"/><path d="M0 -70 h38 v22 h-38Z" fill="#ffc61a" stroke="#0b1f4d" stroke-width="2.5"/></g>'+tx(60,50,'Berani!',16,'#e0243f'),
+ merdeka:(v)=>sk('#ffd9a0','#fff4d6')+gr(176,'#7ccf74')+flagMY(160,52,1.6)+crowd(184,v?9:7,.9)+tx(180,36,'MERDEKA!',22,'#e0243f')+em(50,70,'🎉',26)+em(310,70,'🎊',26),
+ agong:(v)=>sk('#ffe3a8','#fff4d6')+gr(176,'#c2255c')+'<rect x="50" y="46" width="260" height="130" fill="#ffd75e" stroke="#0b1f4d" stroke-width="3"/><path d="M36 46 L180 10 L324 46Z" fill="#ffc61a" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/>'+KS.pp(180,176,1.6,'#ffc61a','#010066')+PP(100,176,1.1,1)+PP(260,176,1.1,2)+flagMY(60,70,.7)+em(180,60,'👑',26),
+ jata:(v)=>sk('#eaf0ff','#fff4d6')+gr(180,'#7ccf74')+'<g transform="translate(180 100)" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><path d="M-44 -50 H44 V10 Q44 50 0 66 Q-44 50 -44 10Z" fill="#fff"/><path d="M-44 -50 H44 V-10 H-44Z" fill="#010066"/><circle cx="-8" cy="-30" r="12" fill="#fc0"/><circle cx="-4" cy="-30" r="10" fill="#010066"/><path d="M14 -42 l3 8 l9 1 l-7 5 l2 9 l-7 -5 l-7 5 l2 -9 l-7 -5 l9 -1Z" fill="#fc0"/><rect x="-44" y="-4" width="88" height="14" fill="#cc0001"/><rect x="-44" y="10" width="88" height="14" fill="#fff"/></g>'+em(96,150,'🐅',44)+em(264,150,'🐅',44)+tx(180,30,'Jata Negara',18)+tx(180,200,'Lakaran ringkas',10,'#5d6483'),
+ bendera:(v)=>sk('#cfe8ff','#fff4d6')+gr(184,'#7ccf74')+flagMY(100,40,2.1)+crowd(196,5,.7)+em(60,36,'🚩',20),
+ lagu:(v)=>sk('#f1e8ff','#fff4d6')+gr(176,'#d9a35f')+flagMY(30,60,1)+PP(120,180,1.2,0)+PP(160,182,1.2,1)+PP(200,180,1.2,2)+PP(240,182,1.2,3)+em(130,70,'🎵',34)+em(190,50,'🎶',30)+em(250,76,'🎵',28)+(v?em(300,120,'🥁',30):em(300,120,'🎺',30)),
+ bunga:(v)=>sk('#ffeef4','#f4ffe8')+gr(176,'#7ccf74')+bunga(180,120,2.2)+bunga(70,150+v*10,1)+bunga(300,150-v*10,1.2)+KS.sun(320,36,14),
+ peta:(v)=>'<rect width="360" height="210" fill="#bfe3ff"/><path d="M20 70 L60 60 L90 80 L96 130 L80 170 L50 180 L28 130Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/>'+'<path d="M170 100 L230 70 L300 82 L330 120 L300 160 L230 170 L190 150Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"/>'+KS.pin(60,100,'#e0243f')+KS.pin(250,110,'#1e4fc2')+KS.pin(210,130,'#ffa81a')+KS.pin(290,140,'#087f5b')+tx(55,40,'Semenanjung',11)+tx(250,50,'Sabah dan Sarawak',11)+tx(180,198,'Malaysia',16,'#e0243f'),
+ rukun:(v)=>sk('#e8f1ff','#fff4d6')+gr(180,'#d9a35f')+[0,1,2,3,4].map(i=>'<g transform="translate('+(50+i*65)+' 180)" stroke="#0b1f4d" stroke-width="3"><rect x="-22" y="-100" width="44" height="14" fill="#ffd75e"/><rect x="-14" y="-86" width="28" height="86" fill="#fff"/><circle cx="0" cy="-48" r="13" fill="'+CL[i]+'"/>'+tx(0,-42,String(i+1),14,'#fff')+'</g>').join(''),
+ kaum:(v)=>sk('#ffe9c9','#fff4d6')+gr(176,'#7ccf74')+[0,1,2,3,4].map(i=>PP(50+i*65,182-(i%2)*4,1.15,i+v)).join('')+'<path d="M0 30 Q180 70 360 30" stroke="#0b1f4d" stroke-width="3" fill="none"/>'+[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(25+i*52)+'" cy="'+(i%2?58:50)+'" r="9" fill="'+CL[i%CL.length]+'" stroke="#0b1f4d" stroke-width="2.5"/>').join(''),
+ agama:(v)=>sk('#e8f1ff','#fff4d6')+gr(176,'#7ccf74')+mosque(60,176,.8)+'<g transform="translate(150 176)" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-22" y="-44" width="44" height="44" fill="#fff"/><path d="M-26 -44 L0 -80 L26 -44Z" fill="#e0243f"/><rect x="-2" y="-96" width="4" height="22" fill="#0b1f4d"/><rect x="-8" y="-90" width="16" height="4" fill="#0b1f4d"/></g>'+temple(240,176,1,'#fff1c7')+'<g transform="translate(320 176)" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><path d="M-20 0 V-30 H20 V0Z M-14 -30 V-50 H14 V-30Z M-8 -50 V-66 H8 V-50Z" fill="#ffa81a"/></g>'+PP(110,182,.8,2)+PP(200,182,.8,1)+PP(280,182,.8,3),
+ pemimpin:(v)=>sk('#e8f1ff','#fff4d6')+gr(176,'#c2255c')+'<rect x="130" y="110" width="100" height="66" fill="#8a5a2b" stroke="#0b1f4d" stroke-width="3"/>'+KS.pp(180,112,1.4,'#1e4fc2','#0b1f4d')+flagMY(40,60,1)+crowd(196,6,.8)+em(310,70,'⭐',26),
+ ekonomi:(v)=>sk('#cfe8ff','#fff4d6')+gr(180,'#7ccf74')+tower(60,180,1)+'<g stroke="#0b1f4d" stroke-width="3"><rect x="110" y="120" width="70" height="60" fill="#cfd8e8"/><rect x="120" y="100" width="14" height="20" fill="#8fa3c8"/><rect x="146" y="106" width="14" height="14" fill="#8fa3c8"/></g>'+crane(240,180,1)+KS.palm(320,184,.9)+KS.palm(344,184,.7)+em(180,60,'📈',30),
+ sukan:(v)=>sk('#cfe8ff','#fff4d6')+'<ellipse cx="180" cy="170" rx="170" ry="34" fill="#c2552d" stroke="#0b1f4d" stroke-width="3"/><ellipse cx="180" cy="170" rx="120" ry="20" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3"/>'+PP(150+v*30,158,1.1,0)+em(250,120,'🏸',28)+em(100,110,'🥇',30)+em(300,80,'🏆',26)+flagMY(40,50,.9),
+ dunia:(v)=>sk('#e8f1ff','#fff4d6')+gr(184,'#7ccf74')+globe(180,100,60)+PP(80,190,1.2,0)+PP(280,190,1.2,1)+'<path d="M104 150 L156 126 M256 150 L204 126" stroke="#0b1f4d" stroke-width="6" stroke-linecap="round"/><path d="M104 150 L156 126 M256 150 L204 126" stroke="#c98a52" stroke-width="3" stroke-linecap="round"/>'+flagMY(10,40,.7),
+ nilai:(v)=>sk('#fff0d6','#ffe3f1')+gr(176,'#7ccf74')+PP(110,180,1.5,v)+PP(180,182,1.5,v+1)+PP(250,180,1.5,v+2)+em(180,60,'💛',44)+em(100,80,'✨',22)+em(270,80,'✨',22)
+};
+/* tema ikut unit */
+const UTH={'1.1':['belajar','Mari belajar'],'1.2':['keluarga','Diri dan keluarga'],'1.3':['sekolah','Sekolah kita'],'1.4':['kampung','Tempat tinggal'],'2.1':['ais','Zaman Air Batu'],'3.1':['gua','Zaman Prasejarah'],'5.1':['istana','Melaka gemilang'],'5.2':['laut','Pembukaan Melaka'],'5.3':['istana','Bendahara Melaka'],'5.4':['keris','Laksamana Melaka'],'6.1':['istana','Institusi Raja'],'6.2':['masjid','Agama Islam'],'6.3':['bahasa','Bahasa Melayu'],'7.1':['penjajah','Kuasa asing'],'7.2':['tentang','Mempertahankan tanah air'],'7.3':['merdeka','31 Ogos 1957'],'8.1':['agong','Yang di-Pertuan Agong'],'9.1':['jata','Jata Negara'],'9.2':['bendera','Jalur Gemilang'],'9.3':['lagu','Negaraku'],'9.4':['bahasa','Bahasa Kebangsaan'],'9.5':['bunga','Bunga Raya'],'10.1':['merdeka','Pembentukan Malaysia'],'10.2':['peta','Negeri-negeri'],'10.3':['rukun','Rukun Negara'],'11.1':['kaum','Rakyat berbilang kaum'],'11.2':['agama','Agama dan kepercayaan'],'11.3':['kaum','Hari perayaan'],'12.1':['pemimpin','Pemimpin negara'],'12.2':['ekonomi','Ekonomi negara'],'12.3':['sukan','Sukan negara'],'12.4':['dunia','Malaysia di dunia']};
+const PAIRS=[['tuah','lipo'],['jebat','ledang'],['kasturi','lipo'],['nadim','ledang'],['lekir','lekiu']];
+const sents=t=>String(t||'').split(/(?<=[.!?])\s+(?=[A-Z0-9])/).filter(Boolean);
+function genPanels(u){
+  const unit=T.flatMap(t=>t.u).find(x=>x.id===u),th=UTH[u]||['nilai',''],ui=Object.keys(UTH).indexOf(u),pr=PAIRS[(ui<0?0:ui)%PAIRS.length];
+  return unit.sp.map((p,i)=>{
+    const k=p[0][0]==='K',s=sents(NOTA[p[0]]),d=[];
+    if(s.length<=1)d.push([pr[i%2],s[0]||'']);else{d.push([pr[i%2],s[0]]);d.push([pr[(i+1)%2],s.slice(1).join(' ')])}
+    const sp=typeof SPEC!=='undefined'&&SPEC[p[0]];if(sp)return {sp:p[0],cap:sp.key,icons:sp.items,svg:()=>{const ic=sp.items.slice(0,3),n=ic.length,xs=n===1?[180]:n===2?[130,230]:[90,180,270];return (SC[sp.bg]||SC.nilai)(sp.v)+ic.map((x,j)=>'<g><circle cx="'+xs[j]+'" cy="66" r="25" fill="#fff" fill-opacity=".92" stroke="#0b1f4d" stroke-width="3"/><text x="'+xs[j]+'" y="76" text-anchor="middle" font-size="28">'+x[0]+'</text></g>').join('')},d};
+    return {sp:p[0],cap:k?'💛 Nilai dan sikap':th[1],svg:()=>(SC[k?'nilai':th[0]]||SC.nilai)(i%3),d}});
+}
+const regComics=()=>Object.keys(UTH).forEach(u=>{if(!COMIC[u])COMIC[u]={title:UN[u].t,gen:true}});
+
+/* ===== Komik: latar peribadi mengikut standard pembelajaran (SPEC) ===== */
+const garis=(v)=>sk('#f1e8ff','#fff4d6')+gr(176,'#d9a35f')+'<path d="M30 110 H330" stroke="#0b1f4d" stroke-width="6" stroke-linecap="round"/><path d="M322 100 L338 110 L322 120" fill="none" stroke="#0b1f4d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+[0,1,2,3].map(i=>'<circle cx="'+(60+i*75)+'" cy="110" r="14" fill="'+CL[i]+'" stroke="#0b1f4d" stroke-width="3"/>'+tx(60+i*75,115,String(i+1),13,'#fff')).join('')+tx(60,150,'Dahulu',13)+tx(285,150,'Kini',13)+PP(110+v*60,176,1.2,v);
+const pasar=(v)=>sk('#ffe9c9','#fff4d6')+gr(176,'#d9a35f')+[0,1,2].map(i=>'<g transform="translate('+(70+i*110)+' 176)" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round"><rect x="-38" y="-30" width="76" height="30" fill="#fff7e0"/><path d="M-44 -30 L-34 -62 H34 L44 -30Z" fill="'+CL[i]+'"/><path d="M-44 -30 H44" stroke-width="3"/></g>').join('')+PP(130+v*30,184,1.1,v+1)+PP(290,184,1.1,v+3);
+const hutan=(v)=>sk('#cfeedd','#f4ffe8')+gr(176,'#4caf50')+[40,110,200,280,335].map((x,i)=>KS.palm(x,176,.9+((i+v)%3)*.2)).join('')+'<path d="M0 200 Q180 170 360 200" fill="none" stroke="#2b86e8" stroke-width="12"/>'+PP(160+v*40,184,1,v);
+const dewan=(v)=>sk('#e8f1ff','#fff4d6')+gr(176,'#8a5a2b')+'<rect x="40" y="40" width="280" height="136" fill="#fff7e0" stroke="#0b1f4d" stroke-width="3"/><rect x="150" y="100" width="60" height="38" fill="#8a5a2b" stroke="#0b1f4d" stroke-width="3"/>'+KS.pp(180,100,1.1,'#1e4fc2','#0b1f4d')+flagMY(60,60,.7)+[0,1,2,3].map(i=>PP(70+i*70,184,.9,i)).join('');
+const sunda=(v)=>'<rect width="360" height="210" fill="#bfe3ff"/><path d="M40 110 L90 60 L170 70 L200 40 L300 60 L330 110 L300 160 L220 180 L150 150 L80 170Z" fill="#7ccf74" stroke="#0b1f4d" stroke-width="3" stroke-linejoin="round" stroke-dasharray="'+(v===0?'8 6':'0')+'"/>'+tx(120,110,'Semenanjung',12)+tx(100,150,'Sumatera',12)+tx(190,160,'Jawa',12)+tx(255,100,'Borneo',13)+tx(180,24,v===2?'Alam Melayu':'Paparan Sunda',16,'#e0243f');
+const pokok=(v)=>sk('#d9f3ff','#f4ffe8')+gr(172,'#4caf50')+KS.palm(90,172,1.9)+PP(60,176,1.1,2,'#ffc61a')+em(190,168,'🦌',44)+em(250,168,'🐕',40)+em(150,60,'💥',22)+tx(180,200,'Pokok Melaka',12,'#fff');
+const batu=(v)=>sk('#eaeaea','#fff4d6')+gr(180,'#9aa4b2')+'<path d="M110 180 V60 Q180 24 250 60 V180Z" fill="#b8b8b8" stroke="#0b1f4d" stroke-width="4" stroke-linejoin="round"/>'+[0,1,2,3,4,5].map(i=>'<path d="M135 '+(84+i*17)+' h'+(70+(i%3)*14)+'" stroke="#0b1f4d" stroke-width="3" stroke-linecap="round"/>').join('')+PP(70+v*210,184,1.1,v);
+const lombong=(v)=>sk('#e8d9c0','#fff4d6')+gr(176,'#8a6a45')+'<path d="M40 120 H320 L280 176 H80Z" fill="#6b4f2e" stroke="#0b1f4d" stroke-width="3"/>'+em(120,160,'⛏️',26)+em(240,160,'🪨',26)+PP(180,134,.9,v+1)+PP(90,120,.8,v+3)+tx(180,200,'Lombong bijih timah',12,'#fff');
+Object.assign(SC,{garis,pasar,hutan,dewan,sunda,pokok,batu,lombong});
+const SPEC={};
+const S=(id,bg,v,key,items)=>{SPEC[id]={bg,v,key,items:items.split('|').filter(Boolean).map(x=>{const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]})}};
+/* Tajuk 1 */
+S('1.1.1','belajar',0,'Sejarah = kisah masa lalu','📜 Peristiwa lalu|👨‍👩‍👧 Diri & keluarga|🏫 Sekolah|🇲🇾 Negara');
+S('1.1.2','belajar',1,'3 jenis sumber sejarah','📄 Bertulis: surat, buku|🗣️ Lisan: cerita, temu bual|🏺 Bendaan: alat batu, syiling');
+S('1.1.3','belajar',2,'Cara sejarawan menyiasat','1️⃣ Pilih tajuk|2️⃣ Kumpul maklumat|3️⃣ Semak kesahihan|4️⃣ Susun kisah');
+S('1.1.4','peta',0,'Ruang = tempat · Masa = bila','📍 Ruang (di mana)|⏰ Masa (bila)');
+S('1.1.5','garis',1,'Sebab → Akibat','❓ Sebab: kenapa berlaku|➡️ Akibat: kesan selepasnya');
+S('K1.1.6','merdeka',0,'Cinta akan negara','🌱 Tahu asal usul|🦸 Kenal tokoh|❤️ Bangga & cinta negara');
+S('K1.1.7','garis',0,'Ambil iktibar','👍 Contohi kejayaan|🚫 Elak kesilapan');
+S('K1.1.8','merdeka',1,'Raikan Hari Kebangsaan','🇲🇾 Kibar Jalur Gemilang|🙏 Kenang jasa pejuang|😊 Syukur & hormat');
+S('K1.1.9','belajar',1,'Jaga sumber sejarah','🏛️ Artifak & bangunan lama|🧤 Pelihara dengan baik|👧 Untuk generasi akan datang');
+/* Tajuk 1.2 */
+S('1.2.1','belajar',0,'Biodata diri','🧒 Nama|🎂 Tarikh & tempat lahir|🏠 Alamat|👪 Nama ibu bapa');
+S('1.2.2','keluarga',0,'Keluarga asas & kembangan','👨‍👩‍👧 Asas: ibu bapa + anak|👴 Kembangan: + datuk, nenek, sepupu');
+S('1.2.3','keluarga',1,'Peranan setiap anggota','👨‍👩‍👧 Ibu bapa: menyara, mendidik, melindungi|📚 Anak: belajar, hormat, bantu rumah');
+S('1.2.4','garis',0,'Garis masa diri','👶 Bayi|🧒 Kanak-kanak|🎒 Sekarang');
+S('K1.2.5','keluarga',1,'Adab dalam keluarga','🗣️ Cakap sopan|🤝 Bersalam orang tua|🙏 Berterima kasih|✋ Minta izin');
+S('K1.2.6','keluarga',0,'Hormati peranan ahli keluarga','💛 Hargai tugas & pengorbanan|🏡 Keluarga harmoni');
+S('K1.2.7','keluarga',1,'Akhlak mulia dalam keluarga','🌸 Bersopan|💞 Berkasih sayang|🤲 Bertolak ansur');
+/* Tajuk 1.3 */
+S('1.3.1','sekolah',0,'Nama & alamat sekolah','🏫 Nama sekolah|🛣️ Jalan, poskod|🏙️ Bandar & negeri|✉️ Untuk surat & borang');
+S('1.3.2','peta',1,'Lokasi sekolah','🗺️ Tunjuk pada peta|🕌 Tempat penting sekeliling');
+S('1.3.3','belajar',1,'Sejarah sekolah','📷 Gambar lama|📰 Majalah & rekod|🗣️ Temu bual warga lama');
+S('1.3.4','sekolah',1,'Maklumat sekolah lengkap','📅 Tarikh penubuhan|👩‍🏫 Bilangan guru & murid|🎖️ Logo, lagu, motto|🧑‍💼 Guru Besar');
+S('K1.3.5','sekolah',0,'Tanggungjawab murid','🧹 Jaga kebersihan|🪑 Jaga harta benda|📏 Patuhi peraturan|📚 Belajar bersungguh-sungguh');
+S('K1.3.6','sekolah',1,'Iktiraf jasa warga sekolah','🙏 Berterima kasih|🏅 Jaga nama baik sekolah');
+S('K1.3.7','sekolah',0,'Sekolah bina generasi','🎓 Berilmu|🌟 Berakhlak mulia|📏 Berdisiplin');
+/* Tajuk 1.4 */
+S('1.4.1','kampung',0,'Maklumat tempat tinggal','🏘️ Taman / kampung|📮 Mukim & daerah|🏙️ Negeri & poskod');
+S('1.4.2','kampung',1,'Bentuk muka bumi','⛰️ Gunung: tinggi & besar|🏞️ Sungai: mengalir ke laut|🌾 Tanah pamah: rata & luas');
+S('1.4.3','belajar',2,'Sejarah tempat tinggal','🗣️ Temu bual penduduk lama|📷 Gambar lama|🏛️ Pejabat daerah & perpustakaan');
+S('1.4.4','kampung',0,'Tokoh setempat','👴 Ketua kampung|👩‍🏫 Guru|🛠️ Pengasas kampung');
+S('K1.4.5','kampung',1,'Jaga kemudahan awam','🛝 Taman permainan|📚 Perpustakaan|🏛️ Balai raya');
+S('K1.4.6','hutan',0,'Jaga kebersihan kawasan','🗑️ Buang sampah ke dalam tong|🌳 Tanam pokok|😷 Kawasan bersih = sihat');
+S('K1.4.7','kampung',2,'Hargai tempat tinggal','🧑‍🤝‍🧑 Gotong-royong|🛡️ Jaga keselamatan|🏡 Bekerjasama dengan jiran');
+/* Tajuk 2 */
+S('2.1.1','ais',0,'Zaman Air Batu: bumi sangat sejuk','❄️ Bumi sangat sejuk|🧊 Diliputi ais & glasier');
+S('2.1.2','garis',0,'2.6 juta → 11 700 tahun lalu','🕰️ Mula: ±2.6 juta tahun lalu|🕰️ Tamat: ±11 700 tahun lalu|🌡️ Sejuk & panas silih berganti');
+S('2.1.3','ais',1,'Kemuncak ±20 000 tahun lalu','🧊 Air laut membeku|📉 Paras laut rendah|🏞️ Laut jadi daratan|📈 Ais cair: laut naik');
+S('2.1.4','sunda',0,'Paparan Sunda','🛤️ Daratan luas sambung Semenanjung–Sumatera–Jawa–Borneo|🌊 Ais cair: daratan tenggelam jadi pulau');
+S('K2.1.5','ais',0,'Bersedia hadapi perubahan alam','🌦️ Iklim boleh berubah|🧥 Berjaga-jaga & bersedia');
+S('K2.1.6','hutan',1,'Pelihara & pulihara alam','🛡️ Pelihara: jaga daripada rosak|🌱 Pulihara: baiki semula, tanam pokok');
+S('K2.1.7','hutan',2,'Kelestarian alam sekitar','🚯 Kurangkan pencemaran|💧 Jimat sumber|♻️ Kitar semula');
+/* Tajuk 3 */
+S('3.1.1','gua',0,'Prasejarah = sebelum ada tulisan','✍️ Belum kenal tulisan|🪨 Sumber: alat batu, tulang|🎨 Lukisan gua');
+S('3.1.2','peta',0,'Lokasi prasejarah negara kita','🦇 Gua Niah, Sarawak|🦴 Lembah Lenggong, Perak (Manusia Perak)|⛰️ Gua Cha, Kelantan');
+S('3.1.3','gua',1,'3 zaman prasejarah','🏹 Paleolitik: berpindah, tinggal di gua|🌾 Neolitik: bercucuk tanam, menetap|⚒️ Logam: tembaga, gangsa, besi');
+S('3.1.4','gua',0,'Teknologi prasejarah → inovasi kini','🔥 Api: masak & hangat|🏺 Tembikar → pinggan mangkuk');
+S('K3.1.5','belajar',1,'Pelihara artifak prasejarah','🚫 Jangan rosakkannya|📞 Lapor penemuan kepada pihak berkuasa');
+S('K3.1.6','gua',1,'Menyesuaikan diri','🧭 Berpindah|🔨 Buat alat|🔥 Guna api');
+S('K3.1.7','merdeka',0,'Peradaban negara sudah lama','🏺 Bukti peradaban lama|🇲🇾 Bangga & jaga warisan');
+
+/* Tajuk 5 */
+S('5.1.1','istana',0,'3 golongan masyarakat Melaka','👑 Pemerintah: Sultan & pembesar|🧑‍🌾 Rakyat biasa|🔗 Hamba');
+S('5.1.2','istana',1,'Tokoh terbilang','🏅 Disegani kerana jasa|🌟 Contoh kepimpinan & nilai murni');
+S('5.1.3','istana',0,'Peranan 4 pembesar','👑 Sultan: ketua negara|📜 Bendahara: ketua pembesar & penasihat|⚓ Laksamana: ketua angkatan laut|🏗️ Syahbandar: urus pelabuhan');
+S('5.1.4','istana',2,'Hargai tokoh terbilang','🙏 Hormati & kenang jasa|📖 Pelajari kisah mereka|🌟 Contohi sifat baik');
+S('K5.1.5','istana',1,'Nilai murni tokoh','🤝 Setia|🦁 Berani|💡 Bijaksana|📋 Bertanggungjawab');
+S('K5.1.6','merdeka',1,'Hargai sumbangan tokoh','❤️ Cinta akan negara|🤲 Berbakti kepada masyarakat');
+S('5.2.1','laut',0,'Parameswara: pengasas Melaka','👑 Pengasas Kesultanan Melayu Melaka|📍 Berasal dari Palembang');
+S('5.2.2','laut',1,'Perjalanan Parameswara','1️⃣ Palembang|2️⃣ Temasik|3️⃣ Muar|4️⃣ Melaka (dipilih)');
+S('5.2.3','pokok',0,'Pembukaan Melaka','🌳 Berteduh di bawah pokok Melaka|🦌 Pelanduk tendang anjing perburuan|✅ Tanda tempat itu baik');
+S('5.2.4','pokok',1,'Asal usul nama Melaka','🌳 Pokok Melaka (Sejarah Melayu)|🛒 Malakat = pasar (perkataan Arab)');
+S('K5.2.5','laut',1,'Pemimpin yang bijak','🔍 Pilih tempat sesuai|🧠 Keputusan teliti demi rakyat');
+S('K5.2.6','pasar',0,'Melaka jadi pusat perdagangan','🏗️ Jasa pengasas|🚢 Pusat perdagangan terkenal');
+S('K5.2.7','istana',0,'Taat setia kepada raja dan negara','🙇 Hormati pemimpin|⚖️ Patuhi undang-undang');
+S('5.3.1','kampung',0,'Tun Perak: Penghulu Klang → Bendahara','🏘️ Penghulu di Klang|⬆️ Dilantik Bendahara Melaka|💡 Bijaksana & berani');
+S('5.3.2','istana',0,'Peranan Bendahara','📜 Ketua pembesar & penasihat Sultan|🛡️ Jaga keselamatan|🧠 Keputusan penting');
+S('5.3.3','tentang',0,'Strategi tewaskan tentera Siam','👩 Wanita berpakaian seperti tentera|😵 Musuh keliru|🏆 Melaka kuat & disegani');
+S('K5.3.4','istana',2,'Hargai jasa Tun Perak','🙏 Hormati & pelajari sumbangannya|🗣️ Ceritakan jasanya');
+S('K5.3.5','nilai',0,'Nilai kepimpinan Tun Perak','💡 Bijaksana|🦁 Berani|📋 Bertanggungjawab');
+S('K5.3.6','istana',1,'Taat setia kepada pemimpin','✅ Patuhi arahan yang baik|🤝 Sokong usaha pemimpin|☮️ Negara aman');
+S('5.4.1','kampung',1,'Hang Tuah & Hang Berlima','🏡 Lahir di Kampung Sungai Duyung|👥 Hang Jebat, Hang Kasturi & sahabat lain|5️⃣ Dikenali Hang Berlima');
+S('5.4.2','keris',0,'Kualiti Hang Tuah','💪 Gagah berani|🗣️ Pandai berbahasa|🙇 Setia kepada Sultan');
+S('5.4.3','keris',1,'Peranan Laksamana','⚓ Ketua angkatan laut|🛡️ Jaga perairan & pelabuhan|📜 Wakil Sultan (utusan)');
+S('K5.4.4','keris',0,'Contohi kesetiaan Hang Tuah','🙇 Setia kepada raja, negara & tanggungjawab|⚖️ Dengan bijaksana & adil');
+S('K5.4.5','keris',1,'Selesai masalah dengan bijak','🧠 Fikir dahulu|🤝 Bertindak dengan hemah|🛡️ Utamakan keselamatan orang ramai');
+S('K5.4.6','merdeka',0,'Pertahankan kedaulatan negara','❤️ Sayangi tanah air|⚖️ Patuhi undang-undang|🤝 Bersatu padu');
+/* Tajuk 6 */
+S('6.1.1','istana',0,'Kerajaan & pemerintah','🏛️ Kerajaan: mentadbir negara|👑 Sultan / Raja / Yang di-Pertuan Besar');
+S('6.1.2','dewan',0,'Waadat','📜 Perjanjian raja & rakyat|🙇 Demang Lebar Daun & Sang Sapurba|⚖️ Raja adil · rakyat taat setia');
+S('6.1.3','istana',1,'Daulat & derhaka','✨ Daulat: kuasa & kemuliaan raja|🚫 Derhaka: menentang / khianat raja');
+S('6.1.4','dewan',1,'Raja berperlembagaan','👑 Dahulu: kuasa mutlak|📖 Kini: ikut Perlembagaan|🗳️ Bertindak atas nasihat kerajaan');
+S('6.1.5','istana',2,'Negara beraja: Brunei Darussalam','🇧🇳 Brunei Darussalam|🇲🇾 Malaysia|📚 Berbeza ikut sejarah & perlembagaan');
+S('K6.1.6','istana',0,'Hargai institusi raja','🙇 Jaga adab menghadap|🏅 Hormati lambang & upacara|🙏 Kenang jasa');
+S('K6.1.7','merdeka',0,'Taat setia → negara aman','☮️ Aman & stabil|🤝 Raja lambang perpaduan');
+S('K6.1.8','istana',1,'Pertahankan kedaulatan raja','🚫 Jangan hina raja|🙇 Hormati kedudukan|✨ Pelihara kemuliaan');
+S('6.2.1','kampung',2,'Kepercayaan sebelum Islam','🌳 Animisme (semangat alam)|🛕 Hindu|☸️ Buddha');
+S('6.2.2','batu',0,'Batu Bersurat Terengganu 1303','🪨 Bukti awal Islam di Tanah Melayu|📅 Tarikh 1303|🚢 Berkembang di Melaka: perdagangan & pemerintah');
+S('6.2.3','masjid',0,'Sultan: ketua agama Islam negeri','👑 Sultan / raja|🕌 Ketua agama Islam bagi negerinya');
+S('6.2.4','dewan',0,'Islam agama Persekutuan','📖 Dinyatakan dalam Perlembagaan Persekutuan|☮️ Agama lain boleh diamalkan dengan aman');
+S('6.2.5','kaum',0,'Hidup harmoni pelbagai kaum','🤝 Saling menghormati|🧑‍🤝‍🧑 Tolong-menolong|🕊️ Perpaduan');
+S('K6.2.6','masjid',1,'Nilai keagamaan','💎 Jujur|⚖️ Adil|🤝 Bertolak ansur|🙏 Saling menghormati');
+S('K6.2.7','masjid',0,'Daulatkan Islam sebagai agama Persekutuan','📖 Hormati kedudukannya dalam Perlembagaan|🌟 Amalkan ajaran yang baik');
+S('K6.2.8','agama',0,'Hormati agama lain','🕊️ Penganut agama lain beribadat dengan aman|☮️ Keamanan & perpaduan negara');
+S('6.3.1','batu',1,'Rumpun Austronesia','🌏 Rumpun bahasa Austronesia|🪨 Melayu Kuno: Batu Bersurat Kedukan Bukit');
+S('6.3.2','sunda',2,'Alam Melayu','🗣️ Malaysia|🗣️ Brunei|🗣️ Indonesia|🗣️ Singapura');
+S('6.3.3','pasar',1,'Bahasa Melayu: lingua franca','🛒 Bahasa perhubungan antara pedagang|📚 Hikayat & kitab: bahasa ilmu|🇲🇾 Kini: bahasa kebangsaan & rasmi');
+S('K6.3.4','bahasa',0,'Banggakan bahasa Melayu','✅ Guna dengan betul|😊 Guna dengan bangga');
+S('K6.3.5','kaum',1,'Bahasa Melayu menyatukan rakyat','🗣️ Semua kaum boleh berkomunikasi|🤝 Satu bahasa, satu perpaduan');
+S('K6.3.6','bahasa',1,'Bahasa ilmu','📚 Belajar pelbagai bidang|📣 Sampaikan ilmu kepada orang lain');
+S('K6.3.7','kaum',0,'Kekalkan bahasa ibunda','🛡️ Supaya tidak hilang|🎨 Memperkaya budaya negara');
+
+/* Tajuk 7 */
+S('7.1.1','penjajah',0,'Campur tangan · Penjajahan · Naungan','🕵️ Campur tangan: kuasa asing campuri urusan dalaman|🏴 Penjajahan: menguasai & memerintah negara lain|🛡️ Naungan: negara lemah dilindungi kuasa besar');
+S('7.1.2','penjajah',1,'Kuasa asing di negara kita','🇵🇹 Portugis: Melaka 1511|🇳🇱 Belanda: Melaka 1641|🇬🇧 British: Pulau Pinang 1786 (Francis Light)|🇯🇵 Jepun: serang Tanah Melayu 1941');
+S('7.1.3','pasar',0,'Kenapa mereka datang?','📍 Melaka kedudukan strategik|🪨 Bijih timah|🌶️ Rempah');
+S('7.1.4','lombong',0,'Kesan penjajahan British','📋 Sistem Residen|⛏️ Buruh China & India: lombong & ladang|🧑‍🤝‍🧑 Masyarakat pelbagai kaum');
+S('K7.1.5','kaum',0,'Jati diri yang tinggi','❤️ Setia kepada negara|🎎 Bangga akan budaya|🛡️ Tidak mudah terpengaruh perkara negatif');
+S('K7.1.6','merdeka',0,'Patriotisme','❤️ Semangat cinta akan negara|🛡️ Pertahankan kedaulatan');
+S('K7.1.7','merdeka',1,'Kekalkan kedaulatan negara','🤝 Bersatu padu|🇲🇾 Hargai kemerdekaan|💰 Negara makmur');
+S('7.2.1','tentang',0,'Tokoh penentang penjajahan','📍 Dol Said: Naning|📍 Dato Maharaja Lela: Perak|📍 Mat Salleh: Sabah|📍 Tok Janggut: Kelantan|📍 Rentap: Sarawak|📍 Bahaman, Tok Gajah, Mat Kilau: Pahang');
+S('7.2.2','tentang',1,'Kenapa mereka menentang?','💸 Cukai membebankan rakyat|📋 Campur tangan adat & pentadbiran|👑 Hilang kuasa pemerintah tempatan');
+S('7.2.3','tentang',2,'Pasir Salak & Naning','📍 J.W.W. Birch (Residen pertama Perak): tidak hormati adat, 1875|📍 Dol Said (Naning): menolak cukai hasil tanah');
+S('K7.2.4','tentang',0,'Iktibar perjuangan','🦁 Berani pertahankan negara|💪 Tidak mudah berputus asa|🎗️ Sanggup berkorban');
+S('K7.2.5','belajar',1,'Hargai pejuang terdahulu','🙏 Kenang jasa|📖 Pelajari kisah mereka|🏛️ Lawat tugu & muzium');
+S('K7.2.6','merdeka',1,'Pertahankan kedaulatan seperti pejuang','🤝 Bersatu padu|❤️ Cinta akan negara|🚫 Jangan biar kuasa asing menguasai');
+S('7.3.1','dewan',0,'Tokoh kemerdekaan','⭐ Tunku Abdul Rahman: Bapa Kemerdekaan|🟦 Tun Tan Cheng Lock: MCA|🟨 Tun V.T. Sambanthan: MIC|🟥 Dato Onn Jaafar: pengasas UMNO');
+S('7.3.2','dewan',1,'Parti Perikatan','🤝 UMNO + MCA + MIC|🗳️ Pilihan raya 1955: menang 51 daripada 52 kerusi|✈️ Delegasi Merdeka ke London');
+S('7.3.3','merdeka',0,'31 Ogos 1957','📅 Tanah Melayu merdeka|🏟️ Stadium Merdeka|📣 "Merdeka!" tujuh kali|👑 Agong pertama: Tuanku Abdul Rahman');
+S('K7.3.4','merdeka',1,'Pengorbanan pejuang','🎗️ Utamakan kepentingan negara|🤲 Bukan diri sendiri');
+S('K7.3.5','kaum',1,'Permuafakatan antara kaum','🤝 UMNO, MCA & MIC bekerjasama|🕊️ Contoh perpaduan');
+S('K7.3.6','merdeka',0,'Pertahankan kemerdekaan','❤️ Cinta tanah air|☮️ Jaga keamanan|🤝 Hidup bersatu padu');
+/* Tajuk 8 */
+S('8.1.1','agong',0,'Yang di-Pertuan Agong','👑 Ketua Utama Negara Malaysia|📖 Raja berperlembagaan: ikut Perlembagaan Persekutuan');
+S('8.1.2','agong',1,'Cara dipilih','🗳️ Dipilih Majlis Raja-Raja|9️⃣ Daripada sembilan Raja Melayu|📅 Memegang jawatan 5 tahun');
+S('8.1.3','agong',0,'Istiadat pertabalan','🏛️ Di Istana Negara|✋ Angkat sumpah jawatan|👑 Dimahkotakan alat kebesaran diraja');
+S('8.1.4','dewan',0,'Bidang kuasa Agong','🧑‍💼 Lantik Perdana Menteri|🏛️ Panggil & bubar Parlimen|🎖️ Pemerintah Tertinggi Angkatan Tentera');
+S('8.1.5','agong',1,'Alat kebesaran diraja','🎩 Tengkolok Diraja|🗡️ Keris Panjang Diraja|👑 Raja Permaisuri Agong: ada alat kebesaran sendiri');
+S('K8.1.6','kaum',0,'Tonggak perpaduan rakyat','🏛️ Rakyat berbilang kaum bersatu|🙏 Hormati & jaga kedaulatan institusi');
+S('K8.1.7','merdeka',0,'Kekalkan institusi Agong','🕊️ Lambang perpaduan|🛡️ Lambang kedaulatan negara');
+S('K8.1.8','agong',0,'Taat setia kepada raja dan negara','🙇 Hormati raja|⚖️ Patuhi undang-undang|☮️ Jaga keamanan');
+/* Tajuk 9 */
+S('9.1.1','jata',0,'Jata Negara digubal 1963','📅 Semasa pembentukan Malaysia 1963|🏛️ Dahulu: Persekutuan Tanah Melayu ada jata sendiri');
+S('9.1.2','jata',0,'Lambang pada Jata Negara','🐅 2 harimau pemegang perisai|☪️ Bulan sabit & bintang 14 bucu|🗡️ 5 bilah keris|📜 Cogan kata: Bersekutu Bertambah Mutu');
+S('9.1.3','jata',0,'Makna lambang','🗡️ 5 keris: 5 negeri Melayu tidak bersekutu|🐅 Harimau: berani & kuat|🟨 Kuning: warna diraja|☪️ Bulan sabit: Islam · Bintang 14: perpaduan');
+S('K9.1.4','jata',0,'Hormati Jata Negara','🏛️ Lambang kedaulatan|🚫 Jangan rosak atau salah guna');
+S('K9.1.5','jata',0,'Jata = identiti negara','🇲🇾 Bezakan Malaysia daripada negara lain');
+S('K9.1.6','jata',0,'Bersekutu Bertambah Mutu','🤝 Sentiasa bersatu|💪 Perpaduan: lebih kuat & berkualiti');
+S('9.2.1','bendera',0,'Reka bentuk bendera','🎨 Reka bentuk: Mohamed Hamzah|⭐ Selepas Malaysia: jalur & bintang 14 bucu|🏷️ Dinamakan Jalur Gemilang 1997');
+S('9.2.2','bendera',0,'Nama: Jalur Gemilang','🇲🇾 Jalur Gemilang');
+S('9.2.3','bendera',0,'Makna warna & lambang','🟥 Merah: berani · ⬜ Putih: suci|🟦 Biru tua: perpaduan berbilang kaum|☪️ Bulan sabit: Islam|🟨 Kuning: kedaulatan raja-raja');
+S('9.2.4','bendera',0,'Etika bendera','🚫 Jangan kibar terbalik|🚫 Jangan calit / cemar|🔄 Ganti jika lusuh atau koyak|🙇 Kibar dengan hormat');
+S('K9.2.5','merdeka',0,'Kibar tanda setia','🇲🇾 Hari Kebangsaan & hari penting|❤️ Setia kepada negara');
+S('K9.2.6','bendera',0,'Hormati bendera','🏛️ Lambang maruah & kedaulatan|🚫 Jangan hina atau rosakkannya');
+S('K9.2.7','bendera',0,'Bendera = perpaduan','🕊️ Satu negara');
+S('9.3.1','lagu',0,'Asal Negaraku','🎶 Melodi: lagu negeri Perak|📅 Lagu kebangsaan sejak 1957');
+S('9.3.2','lagu',0,'Nama: Negaraku','🎵 Negaraku');
+S('9.3.3','lagu',1,'Maksud lirik Negaraku','🙏 Syukur: damai & perpaduan|👑 Doa: raja selamat bertakhta');
+S('9.3.4','lagu',0,'Etika semasa Negaraku','🧍 Berdiri tegak|🤫 Senyap|🙇 Beri penghormatan|🏫 Perhimpunan rasmi & Hari Kebangsaan');
+S('9.3.5','merdeka',0,'Lagu kebangsaan bina jati diri','💪 Bina jati diri|❤️ Semai patriotisme bila dinyanyikan bersama');
+S('K9.3.6','lagu',0,'Berdiri tegak dan senyap','🧍 Tanda hormat kepada negara');
+S('K9.3.7','lagu',1,'Hayati dan jiwai','🧠 Fahami maksudnya|🎤 Nyanyi dengan semangat');
+S('K9.3.8','lagu',0,'Simbol perpaduan','🕊️ Semua kaum nyanyi bersama-sama');
+S('9.4.1','dewan',1,'Perkara 152','📖 Perlembagaan: Bahasa Melayu = bahasa kebangsaan|✅ Bahasa lain boleh dipelajari & digunakan');
+S('9.4.2','bahasa',0,'Fungsi bahasa kebangsaan','🏛️ Urusan rasmi kerajaan|🏫 Sistem pendidikan|🤝 Menyatukan rakyat berbilang kaum');
+S('9.4.3','belajar',0,'Dewan Bahasa dan Pustaka (1956)','📚 Penerbitan|🔬 Penyelidikan|🔤 Pembinaan istilah');
+S('9.4.4','bahasa',1,'Cabaran bahasa Melayu','💬 Bahasa rojak (pertuturan & media sosial)|❗ Kurang kesedaran guna bahasa betul');
+S('K9.4.5','bahasa',0,'Martabatkan bahasa kebangsaan','🏛️ Guna dengan bangga dalam urusan rasmi');
+S('K9.4.6','bahasa',1,'Guna dengan betul','✍️ Ejaan tepat|📖 Tatabahasa tepat|🗣️ Sebutan tepat');
+S('K9.4.7','bahasa',0,'Hayati bahasa kebangsaan','❤️ Cinta negara|📆 Guna setiap hari');
+S('9.5.1','bunga',0,'Bunga raya dipilih 1960','📅 Tahun 1960|🌺 Mudah ditemui di seluruh negara');
+S('9.5.2','bunga',1,'Bunga kebangsaan: Bunga Raya','🟥 Merah: keberanian|🌺 Lima kelopak');
+S('9.5.3','bunga',0,'5 kelopak = 5 prinsip Rukun Negara','1️⃣ Kepercayaan kepada Tuhan|2️⃣ Kesetiaan kepada Raja & Negara|3️⃣ Keluhuran Perlembagaan|4️⃣ Kedaulatan Undang-undang|5️⃣ Kesopanan & Kesusilaan');
+S('K9.5.4','bunga',1,'Bunga raya = kebanggaan','🇲🇾 Lambang identiti negara|😊 Kebanggaan rakyat');
+S('K9.5.6','bunga',1,'Guna lambang bunga raya dengan bangga','🪙 Duit syiling|🎉 Hiasan sambutan negara');
+S('K9.5.5','bunga',0,'Lambang perpaduan','🌺 5 kelopak ingatkan Rukun Negara|🕊️ Menyatukan rakyat');
+/* Tajuk 10 */
+S('10.1.1','merdeka',0,'Idea Malaysia: 27 Mei 1961','💡 Dicadangkan Tunku Abdul Rahman di Singapura|🎯 Satukan bekas jajahan British · kukuh keselamatan · maju ekonomi|📅 Malaysia dibentuk 16 September 1963');
+S('10.1.2','dewan',1,'Cobbold & Perjanjian Malaysia','🔎 Suruhanjaya Cobbold 1962: tinjau pendapat rakyat Sabah & Sarawak|✍️ Perjanjian Malaysia: London, 9 Julai 1963');
+S('10.1.3','peta',0,'4 wilayah bergabung','🏘️ Tanah Melayu|🏙️ Singapura (keluar 1965)|🏝️ Sabah: Donald Stephens, Tun Mustapha|🏝️ Sarawak: Stephen Kalong Ningkan, Temenggung Jugah');
+S('10.1.4','dunia',0,'Cabaran pembentukan Malaysia','⚠️ Indonesia: Konfrontasi|⚠️ Filipina: tuntut Sabah|🤝 Diatasi dengan rundingan & permuafakatan');
+S('K10.1.5','kaum',1,'Kunci kejayaan: kerjasama','🤝 Permuafakatan pemimpin pelbagai wilayah & kaum');
+S('K10.1.6','merdeka',1,'Hargai jasa pemimpin','🙏 Kenang pengorbanan|🕊️ Teruskan perpaduan');
+S('K10.1.7','kaum',0,'Kekal makmur dan bersatu','🏡 Hidup harmoni|🤝 Bertoleransi|🧑‍🤝‍🧑 Bekerjasama');
+S('10.2.1','peta',0,'13 negeri + 3 Wilayah Persekutuan','🗺️ 13 buah negeri|🏙️ Kuala Lumpur|🏛️ Putrajaya|🏝️ Labuan');
+S('10.2.2','istana',0,'Ketua negeri','👑 Sultan: Perak & negeri beraja lain|👑 Raja: Perlis|👑 Yang di-Pertuan Besar: Negeri Sembilan|🎩 Yang di-Pertua Negeri: Melaka, Pulau Pinang, Sabah, Sarawak');
+S('10.2.3','peta',1,'Ibu negeri & bandar diraja','🏙️ Selangor: Shah Alam|🏙️ Kelantan: Kota Bharu|🏙️ Sarawak: Kuching|🏙️ Sabah: Kota Kinabalu|👑 Bandar diraja Perak: Kuala Kangsar');
+S('10.2.4','jata',0,'Lambang negeri','🚩 Bendera negeri|🛡️ Jata negeri|🎵 Lagu negeri|🪪 Identiti & sejarah negeri');
+S('K10.2.5','istana',1,'Hormati ketua negeri','🙇 Taat setia|🕊️ Lambang kedaulatan & perpaduan negeri');
+S('K10.2.6','jata',0,'Hormati lambang negeri','🚩 Bendera · 🛡️ Jata · 🎵 Lagu negeri|🪪 Identiti negeri kita');
+S('K10.2.7','kampung',1,'Bangga warisan negeri','🎎 Budaya|🍛 Makanan|📜 Sejarah|🛡️ Pelihara warisan');
+S('10.3.1','rukun',0,'Rukun Negara 31 Ogos 1970','📅 Selepas peristiwa 13 Mei 1969|🕊️ Panduan menyatupadukan rakyat');
+S('10.3.2','rukun',0,'Matlamat & 5 prinsip','🎯 Perpaduan lebih erat · cara hidup demokratik|1️⃣ Kepercayaan kepada Tuhan|2️⃣ Kesetiaan kepada Raja & Negara|3️⃣ Keluhuran Perlembagaan|4️⃣ Kedaulatan Undang-undang|5️⃣ Kesopanan & Kesusilaan');
+S('10.3.3','rukun',0,'Amalkan Rukun Negara','🏡 Di rumah|🏫 Di sekolah|🏘️ Dalam masyarakat|🙏 Hormati orang & patuhi undang-undang');
+S('K10.3.4','rukun',0,'Hayati Rukun Negara','🧠 Fahami maksudnya|✅ Amalkan');
+S('K10.3.5','kaum',1,'Amalan Rukun Negara','🤝 Saling menghormati antara kaum|💎 Jujur & sopan|⚖️ Patuhi undang-undang');
+S('K10.3.6','rukun',0,'Jati diri rakyat Malaysia','🦸 Setia|📏 Berdisiplin|🤝 Bersatu padu');
+/* Tajuk 11 */
+S('11.1.1','kaum',0,'Kaum di Malaysia','🧑 Melayu · Cina · India|🏝️ Sabah: Kadazan-Dusun, Bajau|🏝️ Sarawak: Iban, Bidayuh|🌿 Orang Asli: kaum asal Semenanjung');
+S('11.1.2','kampung',2,'Dahulu & kini','🌾 Dahulu: kampung, tani, nelayan, hasil hutan|🌿 Orang Asli: pedalaman|🏙️ Kini: bandar & pelbagai sektor');
+S('11.1.3','lagu',1,'Alat muzik & tarian','🎸 Sape: Orang Ulu, Sarawak|💃 Ngajat: Iban|💃 Sumazau: Kadazan-Dusun|💃 Zapin: Melayu');
+S('11.1.4','kampung',1,'Permainan tradisional','🪁 Wau|🌀 Gasing|🥥 Congkak|🪨 Batu seremban|⚽ Sepak raga');
+S('11.1.5','pokok',0,'Cerita rakyat','🗣️ Disampaikan secara lisan, tiada pemilik|📖 Si Luncai · Nunuk Ragang · Santubong Sang Puteri · Mahsuri · Si Tanggang|💡 Nasihat, pengajaran & hiburan');
+S('K11.1.6','kaum',0,'Toleransi antara kaum','🤝 Hormati budaya, adat & agama kaum lain|🕊️ Asas perpaduan');
+S('K11.1.7','kaum',1,'Hargai keunikan budaya','👘 Pakaian|🍛 Makanan|💃 Tarian|🎉 Perayaan');
+S('K11.1.8','kaum',0,'Kongsi maklumat kepelbagaian kaum','🗣️ Berkongsi maklumat|🤝 Eratkan perpaduan & kefahaman');
+S('11.2.1','agama',0,'Agama di Malaysia','🕌 Islam|☸️ Buddha|🛕 Hindu|⛪ Kristian|➕ Sikh & kepercayaan tradisional');
+S('11.2.2','masjid',0,'Islam: agama Persekutuan','📖 Perkara 3 Perlembagaan Persekutuan');
+S('11.2.3','dewan',1,'Kebebasan beragama','📖 Perkara 11 Perlembagaan|☮️ Agama lain diamalkan dengan aman & damai');
+S('11.2.4','agama',0,'Rumah ibadat','🕌 Masjid: Islam|🛕 Kuil: Hindu|⛪ Gereja: Kristian|🏛️ Gurdwara: Sikh|🏯 Tokong / wat: Buddha');
+S('K11.2.5','agama',1,'Adab di rumah ibadat','👗 Berpakaian sopan|👟 Tanggal kasut jika perlu|🤫 Jangan bising');
+S('K11.2.6','nilai',1,'Agama beri panduan hidup','😇 Berakhlak baik|💎 Jujur|📋 Bertanggungjawab');
+S('K11.2.7','agama',1,'Hormati kepelbagaian agama','🕊️ Perpaduan di Malaysia|🚫 Jangan hina agama orang lain');
+S('11.3.1','kaum',1,'Perayaan utama','🌙 Hari Raya Aidilfitri|🏮 Tahun Baharu Cina|🪔 Deepavali (perayaan cahaya)|🎄 Krismas 25 Disember|🕯️ Wesak|🎉 Gawai Dayak (Sarawak) · Pesta Kaamatan (Sabah)');
+S('11.3.2','kaum',0,'Kenapa sambut perayaan?','🙏 Kesyukuran|🤝 Eratkan silaturahim|🎎 Pelihara adat & budaya');
+S('11.3.3','pasar',1,'Dahulu & kini','🏡 Dahulu: dalam kalangan keluarga & masyarakat sendiri|🚪 Kini: rumah terbuka, pelbagai kaum hadir|🤝 Eratkan perpaduan');
+S('K11.3.4','keluarga',1,'Perayaan eratkan keluarga','👨‍👩‍👧 Berkumpul|🍽️ Makan bersama|🤲 Bermaafan');
+S('K11.3.5','kaum',0,'Hormati adab perayaan lain','👗 Pakaian sopan|🚫 Jaga pantang larang');
+S('K11.3.6','kaum',1,'Pelihara warisan perayaan','🎎 Supaya adat & budaya tidak hilang|👧 Untuk generasi akan datang');
+/* Tajuk 12 */
+S('12.1.1','pemimpin',0,'Perdana Menteri Malaysia','1️⃣ Tunku Abdul Rahman|2️⃣ Tun Abdul Razak|3️⃣ Tun Hussein Onn|4️⃣ Tun Dr. Mahathir|5️⃣ Tun Abdullah Badawi|6️⃣ Najib Razak|7️⃣ Tun Dr. Mahathir (kali kedua)|8️⃣ Muhyiddin Yassin|9️⃣ Ismail Sabri|🔟 Anwar Ibrahim (24 Nov 2022)');
+S('12.1.2','dewan',0,'Peranan Perdana Menteri','🧑‍💼 Ketua Jemaah Menteri|👑 Dilantik Yang di-Pertuan Agong|📋 Tadbir negara & laksana dasar');
+S('12.1.3','pemimpin',1,'Sumbangan pemimpin','1️⃣ Tunku: merdeka & Malaysia 1963|2️⃣ Razak: MAGERAN & DEB|3️⃣ Hussein: ASN & Rukun Tetangga|4️⃣ Mahathir: Wawasan 2020, Putrajaya, KLIA, Menara Berkembar|5️⃣ Abdullah: Koridor Wilayah Ekonomi|6️⃣ Najib: 1Malaysia (3 April 2009)|8️⃣ Muhyiddin: Majlis Tindakan Ekonomi');
+S('K12.1.4','pemimpin',0,'Pemimpin berwibawa','⚖️ Adil|💡 Bijaksana|❤️ Fikir kebajikan rakyat');
+S('K12.1.5','pemimpin',1,'Hargai pemimpin','🙏 Hargai jasa|💌 Tulis kad ucapan|🧠 Kenang sumbangan');
+S('K12.1.6','merdeka',0,'Sokong kepimpinan negara','⚖️ Patuhi undang-undang|🤝 Bekerjasama membangun negara');
+S('12.2.1','ekonomi',0,'Ekonomi awal','🌾 Pertanian|⛏️ Perlombongan|🌴 Getah · Bijih timah · Kelapa sawit');
+S('12.2.2','ekonomi',1,'Penyumbang kemajuan','🏦 Perkhidmatan: perbankan, pelancongan, pengangkutan|🏭 Perkilangan: kereta, elektrik & elektronik');
+S('12.2.3','ekonomi',2,'Pencapaian ekonomi','🚗 PROTON 1983 (Shah Alam) · Proton Saga Julai 1985|🚗 PERODUA 1993 · Kancil 1994|🏙️ Menara Berkembar · KLIA · Putrajaya');
+S('K12.2.4','ekonomi',0,'Ekonomi maju = negara makmur','💼 Pekerjaan|💰 Pendapatan|🏥 Kemudahan baik');
+S('K12.2.5','ekonomi',1,'Sokong ekonomi negara','💪 Produktif|📚 Rajin belajar|🐖 Berjimat cermat');
+S('K12.2.6','ekonomi',2,'Bangga barangan Malaysia','🛍️ Guna barangan buatan Malaysia|💼 Wujudkan pekerjaan');
+S('12.3.1','sukan',0,'Atlet harum nama negara','🏸 Datuk Lee Chong Wei: badminton|🟡 Datuk Nicol David: skuasy|🚴 Mohd Azizulhasni Awang: berbasikal');
+S('12.3.2','sukan',1,'Sukan eratkan perpaduan','🤝 Pelbagai kaum sokong pasukan negara');
+S('12.3.3','sukan',0,'Penganjuran sukan','🏅 Sukan Komanwel 1998 (Kuala Lumpur)|🏎️ Formula 1: Litar Antarabangsa Sepang');
+S('12.3.4','sukan',1,'Tokoh sukan terdahulu','⚽ Datuk Mokhtar Dahari (bola sepak)|⭐ Inspirasi atlet masa kini');
+S('K12.3.5','sukan',0,'Pelbagai kaum harum nama negara','🤝 Perpaduan rakyat Malaysia');
+S('K12.3.6','sukan',1,'Kepentingan sukan','💪 Sihatkan rakyat|📏 Pupuk disiplin|💰 Jana ekonomi');
+S('K12.3.7','sukan',0,'Semangat kesukanan','💎 Jujur|🤝 Terima kekalahan dengan hati terbuka|📏 Patuhi peraturan');
+S('12.4.1','dunia',0,'Pertubuhan antarabangsa','🌏 ASEAN|🌐 PBB|🏛️ Komanwel|☪️ OIC');
+S('12.4.2','dunia',1,'ASEAN','📅 Ditubuhkan 1967 · Malaysia ahli pengasas|📍 Ibu pejabat: Jakarta, Indonesia|🤝 Ekonomi, sosial & keselamatan');
+S('12.4.3','dunia',0,'Komanwel','🏛️ Negara bekas jajahan / naungan British|🤝 Pendidikan, sukan & ekonomi');
+S('12.4.4','dunia',1,'OIC','☪️ Pertubuhan negara-negara Islam|🤝 Keagamaan, ekonomi & kemanusiaan');
+S('12.4.5','dunia',0,'Malaysia dalam PBB','📅 Ahli PBB sejak 1957|📍 Ibu pejabat: New York|🕊️ Hantar pasukan pengaman');
+S('K12.4.6','dunia',1,'Hubungan baik dengan negara luar','💼 Peluang perdagangan|🤝 Kerjasama|☮️ Keamanan');
+S('K12.4.7','dunia',0,'Sumbangan Malaysia','🕊️ Pasukan pengaman|🆘 Bantuan kemanusiaan');
+S('K12.4.8','dunia',1,'Kekalkan pengiktirafan dunia','🏅 Jaga nama baik|☮️ Jaga keamanan & kestabilan');
 
 /* ===== Tetapan sambungan pangkalan data (isi apabila organisasi baru sedia) =====
    Jadual yang dijangka (Supabase): sj_scores(id, created_at, school, student_name, kelas, year, unit, activity, score, total)
@@ -1365,7 +1753,7 @@ const pdfNotaYear=y=>makePdf('Nota Sejarah Tahun '+y,T.filter(t=>t.y===y).map(t=
 function pdfLaporan(){
   const rows=[];T.forEach(t=>t.u.forEach(u=>{const a=prog[u.id];if(!a)return;const ks=Object.keys(a);if(!ks.length)return;rows.push('<tr><td>Tahun '+t.y+'</td><td>'+u.id+' '+esc(u.t)+'</td><td>'+starStr(unitStars(u.id))+'</td><td>'+ks.map(k=>k+': '+a[k].best+'/'+a[k].total).join(', ')+'</td></tr>')}));
   makePdf('Laporan Kemajuan Sejarah','<p><b>Pangkat:</b> '+rank()[1]+' &nbsp; <b>Jumlah mata:</b> '+pts+'</p>'+(rows.length?'<table class="rt"><tr><th>Tahun</th><th>Unit</th><th>Bintang</th><th>Skor terbaik</th></tr>'+rows.join('')+'</table>':'<p>Belum ada aktiviti direkodkan.</p>')+'<p class="pm">Laporan ini dijana daripada rekod dalam peranti murid. Ia boleh dikongsi dengan ibu bapa atau guru sebagai rujukan.</p>')}
-if(prof&&prof.name)home(prof.year||4);else gate();
+regComics();if(prof&&prof.name)home(prof.year||4);else gate();
 
 /* ===== Permainan platform: Pengembaraan Hang Tuah (asli) ===== */
 function game(u){
