@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7A3CFF"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sejarah SK"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ms"><head><meta charset="utf-8"><meta name="theme-color" content="#7A3CFF"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sejarah SK"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laman Pembelajaran Kendiri Sejarah</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Bungee&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -1650,18 +1650,7 @@ const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+
 const gameHome=()=>home(prof.year||4,'game');
 const $q=s=>app.querySelector(s);
 document.body.dataset.th='emas';
-(()=>{let dp=null;const st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-if(st)return;
-const b=document.createElement('button');b.id='ins';b.type='button';b.setAttribute('aria-label','Pasang aplikasi');b.textContent='📲';
-const t=document.createElement('div');t.id='instip';document.body.append(b,t);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-addEventListener('appinstalled',()=>{b.remove();t.remove()});
-b.onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- t.innerHTML=ios?'<b>Pasang di iPhone/iPad</b><br>Buka dalam Safari, tekan butang Kongsi, kemudian pilih <b>Tambah ke Skrin Utama</b>.':'<b>Pasang aplikasi</b><br>Tekan menu pelayar (tiga titik), kemudian pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>. Selepas dipasang, laman boleh dibuka tanpa internet.';
- t.classList.toggle('on')};
-document.addEventListener('click',e=>{if(!e.target.closest('#ins,#instip'))t.classList.remove('on')})})();
+(()=>{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}})();
 
 const PALS=[['Pink + kuning','#FFD60A','#E6197F'],['Pink + biru','#7FB6FF','#E6197F'],['Oren + biru','#FF9F2E','#1E6BFF'],['Limau + ungu','#B8F03C','#7B3FE4'],['Turkuois + violet','#35E0C8','#7A3CFF']];
 const setPal=n=>{document.body.dataset.pal=n;store.set('sju_pal',n);document.querySelectorAll('#palm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n))};
