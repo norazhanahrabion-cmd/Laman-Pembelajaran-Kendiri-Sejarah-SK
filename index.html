@@ -1622,7 +1622,7 @@ function tfQs(u,n){return shuf(factsOf(u)).slice(0,n).map(x=>{const t=Math.rando
 /* ===== UI ===== */
 const app=document.getElementById('app');
 let view='latihan';
-const NAVS=[['nota','📖','Nota'],['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game']];
+const NAVS=[['nota','📖','Nota'],['latihan','📚','Latihan'],['kuiz','🧠','Kuiz'],['rakan','🤖','Rakan'],['game','🎮','Game'],['analisis','📊','Analisis']];
 const rays=(()=>{let o='';for(let k=0;k<12;k++){const t=k*Math.PI/6;o+='<line x1="'+(100+44*Math.cos(t)).toFixed(1)+'" y1="'+(70+44*Math.sin(t)).toFixed(1)+'" x2="'+(100+58*Math.cos(t)).toFixed(1)+'" y2="'+(70+58*Math.sin(t)).toFixed(1)+'"/>'}return o})();
 const DECO='<svg class="deco" viewBox="0 0 170 170" aria-hidden="true"><circle cx="100" cy="70" r="34" fill="#ffc61a"/><circle cx="100" cy="70" r="26" fill="#ffd75e"/><g stroke="#ffc61a" stroke-width="5" stroke-linecap="round">'+rays+'</g><g fill="#ffd75e"><path d="M40 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M150 130l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>';
 const SKY='<svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#ffc61a"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs><circle cx="520" cy="86" r="92" fill="url(#sg)" opacity=".8"/><circle cx="520" cy="86" r="40" fill="#ffd75e"/>'+
@@ -1646,7 +1646,7 @@ const heroHtml=(nav,full)=>{
    (nav&&prof?'<nav class="nav">'+NAVS.map(n=>'<button type="button" data-v="'+n[0]+'" aria-current="'+(n[0]===view)+'"><i>'+n[1]+'</i>'+n[2]+'</button>').join('')+'</nav>':'')+'</div></header>'};
 const set=(h,nav,full)=>{app.innerHTML=heroHtml(nav,full)+'<main class="main">'+h+'</main>';
   
-  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==='rakan'?rakanHome():home(prof.year||4,v)});window.scrollTo(0,0)};
+  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==='rakan'?rakanHome():v==='analisis'?analisisPage(prof.year||4):home(prof.year||4,v)});window.scrollTo(0,0)};
 const gameHome=()=>home(prof.year||4,'game');
 const $q=s=>app.querySelector(s);
 document.body.dataset.th='emas';
@@ -1704,6 +1704,29 @@ function home(y,mode){
   $q('#pdfR').onclick=pdfLaporan;$q('#pdfY').onclick=()=>pdfNotaYear(y);$q('#pdfS').onclick=()=>pdfSoalan(y);
   app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>mode==='game'?pickChar(b.dataset.u):mode==='nota'?notaPage(b.dataset.u):mode==='kuiz'?kuizMenu(b.dataset.u):menu(b.dataset.u));}
 
+/* ===== Analisis ===== */
+const ACTN={lat:'Latihan objektif',tf:'Betul/Salah',kuiz:'Kuiz objektif',isi:'Isi tempat kosong',padan:'Padanan',mem:'Kad memori'};
+function analisisPage(y){
+  view='analisis';document.body.dataset.y=y;prof.year=y;saveProf();
+  const us=[];T.filter(t=>t.y===y).forEach(t=>t.u.forEach(u=>us.push(u)));
+  const rows=us.map(u=>{const a=prog[u.id]||{},ks=Object.keys(a);const ps=ks.map(k=>a[k].total?100*a[k].best/a[k].total:0);const p=ps.length?Math.round(ps.reduce((x,z)=>x+z,0)/ps.length):-1;return {u:u,n:ks.length,p:p,st:unitStars(u.id)}});
+  const tried=rows.filter(r=>r.n>0),avg=tried.length?Math.round(tried.reduce((a,r)=>a+r.p,0)/tried.length):0;
+  const strong=tried.filter(r=>r.p>=80).sort((a,b)=>b.p-a.p),weak=tried.filter(r=>r.p<50).sort((a,b)=>a.p-b.p),mid=tried.filter(r=>r.p>=50&&r.p<80).sort((a,b)=>a.p-b.p),todo=rows.filter(r=>!r.n);
+  const col=p=>p>=80?'#1a9d6c':p>=50?'#e0a100':'#d64545';
+  const li=r=>'<li style="margin:4px 0"><b>Unit '+r.u.id+'</b> '+esc(r.u.t)+' <span class="muted">('+r.p+'%)</span></li>';
+  let h='<div class="card"><h2>📊 Analisis Saya · Tahun '+y+'</h2><p class="muted">Lihat unit yang kuat dan unit yang perlu diperkukuh. Peratus dikira daripada skor terbaik bagi setiap aktiviti yang telah dicuba pada peranti ini.</p><div class="tabs" role="tablist">'+[4,5,6].map(v=>'<button class="tab" role="tab" data-y="'+v+'" aria-selected="'+(v===y)+'" type="button">Tahun '+v+'</button>').join('')+'</div></div>';
+  if(!tried.length)h+='<div class="card"><b>Belum ada data untuk Tahun '+y+'.</b><p>Cuba latihan atau kuiz dahulu. Analisis akan muncul di sini.</p></div>';
+  else{
+    h+='<div class="card"><h3 style="margin-top:0">Ringkasan</h3><div class="row" style="gap:20px;flex-wrap:wrap"><div><div style="font-size:30px;font-weight:800;color:'+col(avg)+'">'+avg+'%</div><div class="muted">purata skor terbaik</div></div><div><div style="font-size:30px;font-weight:800">'+tried.length+' / '+us.length+'</div><div class="muted">unit dicuba</div></div><div><div style="font-size:30px;font-weight:800">'+rows.reduce((a,r)=>a+r.st,0)+' / '+us.length*3+'</div><div class="muted">bintang ★</div></div></div></div>';
+    h+='<div class="card"><h3 style="margin-top:0">💪 Unit kukuh</h3>'+(strong.length?'<ul style="margin:6px 0 0 18px;padding:0">'+strong.map(li).join('')+'</ul>':'<p class="muted">Belum ada. Capai 80% ke atas dalam sesuatu unit.</p>')+'</div>';
+    h+='<div class="card"><h3 style="margin-top:0">🌱 Perlu diperkukuh</h3>'+((weak.length||mid.length)?'<ul style="margin:6px 0 0 18px;padding:0">'+weak.concat(mid).map(li).join('')+'</ul>':'<p class="muted">Tiada unit lemah buat masa ini. Teruskan berlatih!</p>')+(weak.length||mid.length?'<div class="row" style="margin-top:12px"><button class="btn" id="anGo" type="button">🎯 Perkukuh: Unit '+(weak.concat(mid))[0].u.id+'</button></div>':'')+'</div>';
+    if(todo.length)h+='<div class="card"><h3 style="margin-top:0">📌 Belum dicuba</h3><p class="muted" style="margin:0">'+todo.map(r=>'Unit '+r.u.id).join(', ')+'</p></div>';
+  }
+  h+='<div class="card"><h3 style="margin-top:0">Semua unit Tahun '+y+'</h3>'+rows.map(r=>'<div style="margin:10px 0"><div class="row" style="justify-content:space-between;gap:8px"><span><b>Unit '+r.u.id+'</b> '+esc(r.u.t)+'</span><span class="muted" style="white-space:nowrap">'+(r.n?r.p+'% '+starStr(r.st):'belum cuba')+'</span></div><div style="height:12px;border:2px solid var(--navy,#1a1033);border-radius:8px;overflow:hidden;background:#fff;margin-top:4px"><div style="height:100%;width:'+(r.n?r.p:0)+'%;background:'+(r.n?col(r.p):'transparent')+'"></div></div></div>').join('')+'</div>';
+  h+='<div class="card"><p class="muted" style="margin:0 0 8px">Hanya skor aktiviti disimpan, dalam peranti ini sahaja. Tiada maklumat dihantar kepada sesiapa.</p></div>';
+  set(h,true);
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>analisisPage(+b.dataset.y));
+  const g=$q('#anGo');if(g)g.onclick=()=>{const r=weak.concat(mid)[0];view='latihan';menu(r.u.id)}}
 function menu(u){
   ansLog=[];
   const p=prog[u]||{};const s=a=>p[a]?' <small>'+starStr(stars(p[a].best,p[a].total))+'</small>':'';
