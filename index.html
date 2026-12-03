@@ -193,6 +193,7 @@ body:not([data-pal]){--g:#35E0C8;--p:#7A3CFF;--o:#FF8A1F;--n:#26104A;--l:#D9FFF6
 .bub b{display:block;font-size:11px;color:var(--p);font-family:var(--display)}
 .bub::before{content:"";position:absolute;top:14px;left:-10px;border:7px solid transparent;border-right:10px solid var(--n);border-left:0}
 .dl.r .bub::before{left:auto;right:-10px;border-right:0;border-left:10px solid var(--n)}
+@media (max-width:600px){body .nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 8px!important;overflow:visible!important}body .nav button{min-width:0!important;width:100%!important;margin:0!important;padding-left:2px!important;padding-right:2px!important}}
 </style></head><body data-y="4"><div id="app"></div>
 <script>
 (function(){
